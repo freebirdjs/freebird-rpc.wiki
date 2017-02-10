@@ -1,5 +1,5 @@
 <a name="Interfaces"></a>  
-## 2. Interfaces  
+## Interfaces  
   
 In freebird, the web-Client and Server communicates with each other through websocket along with a JSON message. 
 The `__intf` field in a message can be 'REQ', 'RSP' or 'IND' to denote the interface.  
