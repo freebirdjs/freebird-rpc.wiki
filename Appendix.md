@@ -1,5 +1,5 @@
 <a name="Appendix"></a>
-## 5. Appendix  
+## Appendix  
   
 <a name="devInfoObj"></a>
 ### Device Information (devInfo) Object
