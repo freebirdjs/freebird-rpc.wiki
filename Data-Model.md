@@ -1,5 +1,5 @@
 <a name="DataModel"></a>  
-## 3. Data Model  
+## Data Model  
   
 The data model presents the `args` and `data` formats in the REQ/RSP/IND messages.  
   
