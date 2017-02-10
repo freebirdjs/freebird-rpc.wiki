@@ -103,8 +103,7 @@ var rpcClient = fbRpc.createClient('ws://192.168.1.108:3000');
 
 `fbRpc.createServer()` returns an instance of this class. The instance, which is denoted as `rpcServer` in this document, and cotains a WebSocket server to do real-time bidirectional with WebSocket client.  
 
-<a name="API_ssend"></a>
-<br />  
+<a name="API_ssend"></a> 
 *************************************************
 ### .send(msg, callback)  
 
@@ -206,8 +205,7 @@ rpcServer.on('message', function (msg) {
 
 `fbRpc.createClient()` returns an instance of this class. The instance, which is denoted as `rpcClient` in this document, and cotains a WebSocket client to do real-time bidirectional with WebSocket server.
 
-<a name="API_csend"></a>  
-<br />   
+<a name="API_csend"></a>    
 *************************************************
 ### .send(subsys, cmd, args, callback)  
 
