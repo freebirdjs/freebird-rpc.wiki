@@ -21,7 +21,7 @@ The `__intf` field in a message can be 'REQ', 'RSP' or 'IND' to denote the inter
     | seq      | Number          | Sequence number of this REQ/RSP transaction                                                                               |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'`. It is noticed that id = 0 is reserved for the freebird web-Client and Server |
     | cmd      | String          | Command Identifier corresponding to the API name                                                                          |
-    | args     | Object          | A value-object that contains command arguments. Please see section [Request Data Model](#RequestData) to learn more about the `args` data object |
+    | args     | Object          | A value-object that contains command arguments. Please see section [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) to learn more about the `args` data object |
   
 - **Message Example**:  
   
@@ -58,8 +58,8 @@ The `__intf` field in a message can be 'REQ', 'RSP' or 'IND' to denote the inter
     | seq      | Number          | Sequence number of this REQ/RSP transaction                                                                                        |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'`. It is noticed that id = 0 is reserved for the freebird web-Client and Server  |
     | cmd      | String          | Command Identifier corresponding to the API name                                                                                   |
-    | status   | Number          | [Status code of the response](#RspCodes)                                                                                           |
-    | data     | Depends         | Data along with the response. To learn more about the data format corresponding to each command, please see section [Response Data Model](#ResponseData). |
+    | status   | Number          | [Status code of the response](https://github.com/freebirdjs/freebird-rpc/wiki/RSP-Status-Code#rsp-status-code)                                                                                           |
+    | data     | Depends         | Data along with the response. To learn more about the data format corresponding to each command, please see section [Response Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#response). |
   
 - **Message Example**:  
   
@@ -96,7 +96,7 @@ The `__intf` field in a message can be 'REQ', 'RSP' or 'IND' to denote the inter
     | subsys   | String          | Only 3 types accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this indication coming from                            |
     | type     | String          | There are few types of indication accepted, such as 'attrsChanged'. Please see section [Indication types](#IndTypes) for details            |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'` |
-    | data     | Depends         | Data along with the indication. Please see section [Indication Data Model](#IndicationData) to learn more about the indication data format  |
+    | data     | Depends         | Data along with the indication. Please see section [Indication Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#indication) to learn more about the indication data format  |
   
 <a name="IndTypes"></a>
 - **Indication types**:  
