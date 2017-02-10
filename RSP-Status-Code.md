@@ -1,5 +1,5 @@
 <a name="RspCodes"></a>
-## 4. RSP Status Code  
+## RSP Status Code  
   
 [**CAUTION**] The response code is TBD and is subject to change.  
   
