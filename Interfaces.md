@@ -120,7 +120,6 @@ The `__intf` field in a message can be 'REQ', 'RSP' or 'IND' to denote the inter
     | dev     | 'statusChanged'      | Status of a device has changed. The status can be 'online', 'sleep', 'offline', and 'unknown'  |
     | dev     | 'propsChanged'       | Meta-property(ies) of a device has changed                                                     |
     | dev     | 'attrsChanged'       | Attribue(s) on a device has changed                                                            |
-    | dev     | 'attrsReport'        | A report message of certain attribute(s) on a device.                                          |
     | gad     | 'error'              | Gadget error occurs                                                                            |
     | gad     | 'gadIncoming'        | A new gadget is incoming                                                                       |
     | gad     | 'gadLeaving'         | A gadget is leaving                                                                            |
