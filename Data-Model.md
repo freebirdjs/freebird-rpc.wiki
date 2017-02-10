@@ -55,9 +55,9 @@ The response message is an object with keys { __intf, subsys, seq, id, cmd, stat
 |-----------|------------------|--------------------|------------------------------------------------------|--------------------------------------------------------|
 | net       | 'getAllDevIds'   | ids:Number[]       | Array of device identifiers                          | { ids: [ 1, 2, 3, 8, 12 ] }                            |
 | net       | 'getAllGadIds'   | ids:Number[]       | Array of gadget identifiers                          | { ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ] }               |
-| net       | 'getDevs'        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](#devInfoObj), ...  ] }             |
-| net       | 'getGads'        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](#gadInfoObj) , ... ] }             |
-| net       | 'getNetcores'    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](#ncInfoObj), ... ] }            |
+| net       | 'getDevs'        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#device-information-devinfo-object), ...  ] }             |
+| net       | 'getGads'        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object) , ... ] }             |
+| net       | 'getNetcores'    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#netcore-information-ncinfo-object), ... ] }            |
 | net       | 'getBlacklist'   | list:String[]      | Array of banned device permanent address             | { list: [ '0x00124b0001ce4b89', ... ] }                |
 | net       | 'permitJoin'     | -                  | Response contains no data                            | {}                                                     |
 | net       | 'maintain'       | -                  | Response contains no data                            | {}                                                     |
@@ -83,7 +83,7 @@ The response message is an object with keys { __intf, subsys, seq, id, cmd, stat
 | gad       | 'write'          | value:Depends      | The written value. Can be anything                   | { value: false }                                       |
 | gad       | 'exec'           | result:Depends     | The data returned by the procedure. Can be anything  | { result: 'completed' }                                |
 | gad       | 'writeReportCfg' | result: Boolean    | To show if the reporting configuration is written    | { result: true }                                       |
-| gad       | 'readReportCfg'  | cfg:Object         | Report settings object                               | { cfg: [rptCfg](#reportCfg) }                          |
+| gad       | 'readReportCfg'  | cfg:Object         | Report settings object                               | { cfg: [rptCfg](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#attribute-report-configuration-rptcfg-object) }                          |
 | gad       | 'getProps'       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mysensor1' } }                       |
 | gad       | 'setProps'       | -                  | Response contains no data                            | {}                                                     |
   
@@ -110,19 +110,19 @@ The indication message is an object with keys { __intf, subsys, type, id, data }
 | net     | 'bannedDevReporting'| `{ netcore:String, permAddr:String }`                          | A banned device is trying to report its attributes                                             |
 | net     | 'bannedGadReporting'| `{ netcore:String, permAddr:String, auxId:String \| Number }`  | A banned gadget is trying to report its attributes                                             |
 | dev     | 'error'             | `{ netcore:String, message: String }`                          | Device error occurs                                                                            |
-| dev     | 'devIncoming'       | [devInfo](#devInfoObj)                                         | A new device is incoming                                                                       |
+| dev     | 'devIncoming'       | [devInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#device-information-devinfo-object)                                         | A new device is incoming                                                                       |
 | dev     | 'devLeaving'        | `{ netcore:String, permAddr:String }`                          | A device is leaving                                                                            |
-| dev     | 'netChanged'        | [netInfo](#netInfoObj)                                         | Network information of a device has changed                                                    |
+| dev     | 'netChanged'        | [netInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#netcore-information-ncinfo-object)                                         | Network information of a device has changed                                                    |
 | dev     | 'statusChanged'     | `{ status:String }`                                            | Status of a device has changed. The status can be 'online', 'sleep', 'offline', and 'unknown'  |
-| dev     | 'propsChanged'      | [devInfo.props](#devPropsObj)                                  | Meta-property(ies) of a device has changed                                                     |
-| dev     | 'attrsChanged'      | [devInfo.attrs](#devAttrsObj)                                  | Attribue(s) on a device has changed                                                            |
+| dev     | 'propsChanged'      | [devInfo.props](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#device-information-devinfo-object)                                  | Meta-property(ies) of a device has changed                                                     |
+| dev     | 'attrsChanged'      | [devInfo.attrs](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#device-information-devinfo-object)                                  | Attribue(s) on a device has changed                                                            |
 | gad     | 'error'             | `{ netcore:String, message: String }`                          | Gadget error occurs                                                                            |
-| gad     | 'gadIncoming'       | [gadInfo](#gadInfoObj)                                         | A new gadget is incoming                                                                       |
+| gad     | 'gadIncoming'       | [gadInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object)                                         | A new gadget is incoming                                                                       |
 | gad     | 'gadLeaving'        | `{ netcore:String, permAddr:String, auxId:String \| Number }`  | A gadget is leaving                                                                            |
-| gad     | 'panelChanged'      | [gadInfo.pannel](#gadPanelObj)                                 | Panel information of a gadget has changed                                                      |
-| gad     | 'propsChanged'      | [gadInfo.props](#gadPropsObj)                                  | Meta-property(ies) of a gadget has changed                                                     |
-| gad     | 'attrsChanged'      | [gadInfo.attrs](#gadAttrsObj)                                  | Attribue(s) on a gadget has changed                                                            |
-| gad     | 'attrsReport'       | [gadInfo.attrs](#gadAttrsObj)                                  | A report message of certain attribute(s) on a gadget                                           |
+| gad     | 'panelChanged'      | [gadInfo.pannel](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object)                                 | Panel information of a gadget has changed                                                      |
+| gad     | 'propsChanged'      | [gadInfo.props](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object)                                  | Meta-property(ies) of a gadget has changed                                                     |
+| gad     | 'attrsChanged'      | [gadInfo.attrs](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object)                                  | Attribue(s) on a gadget has changed                                                            |
+| gad     | 'attrsReport'       | [gadInfo.attrs](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object)                                  | A report message of certain attribute(s) on a gadget                                           |
 
 * Indication Example: indMsg of 'permitJoining'  
 
