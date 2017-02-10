@@ -318,4 +318,3 @@ Freebird framework uses the class property on a gadget to define its application
         enable: false
     }
     ```
-  
