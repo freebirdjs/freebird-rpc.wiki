@@ -1,5 +1,5 @@
 <a name="Overiew"></a>  
-## 1. Overview  
+## Overview  
   
 This document describes the APIs of how a freebird web Client can communicate with the freebird Server through [websocket](http://www.websocket.org/). The APIs are based on a _**Request**_, _**Response**_, and _**Indication**_ messages model. The message object (JSON) has a `__intf` field to denote which type a message is. The message type can be **'REQ'**, **'RSP'**, or **'IND'**.  
   
