@@ -1,7 +1,7 @@
 **[1. Overview](#Overview)**  
 **[2. Installation](#Installation)**  
 **[3. Usage](#Usage)**  
-**[4. APIs](#APIs)**  
+**[4. APIs and Events](#APIs)**  
 - [.createServer()](#API_server)  
 - [.createClient()](#API_client)  
 - [Server Class](#Server)  
