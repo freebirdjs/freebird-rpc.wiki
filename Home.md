@@ -183,11 +183,11 @@ rpcServer.broadcast({ data: broadcastData }, function (err, bytes) {
 *************************************************  
 ### .on('message', function (msg) {})  
 
-The user can listen to the `'message'` event to receive the message.  
+The user can listen to the `'message'` event to receive the request message from WebSocket client.  
 
 **Arguments of the listener**  
 
-1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the user determine which client sends the message, and `data` is the received message which will follow [Request Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) and be converts to a JSON string.  
+1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the user determine which client sends the message, and `data` is the received message which will follow [Request Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) and be converted to a JSON string.  
 
 **Example:**  
 
