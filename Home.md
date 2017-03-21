@@ -188,7 +188,7 @@ rpcServer.broadcast({ data: broadcastData }, function (err, bytes) {
 *************************************************  
 ### .on('message', function (msg) {})  
 
-The `'message'` event is triggered when the serve receives a request from the client.   
+The `'message'` event is triggered when the server receives a request from the client.   
 
 **Arguments of the listener**  
 
@@ -208,22 +208,23 @@ rpcServer.on('message', function (msg) {
 
 ## Client Class  
 
-`fbRpc.createClient()` returns an instance of this class. The instance, which is denoted as `rpcClient` in this document, and cotains a WebSocket client to do real-time bidirectional with WebSocket server.
+`fbRpc.createClient()` returns an instance of this class. The instance, which is denoted as `rpcClient` in this document, 
+ is essentially a WebSocket client for real-time bidirectional communications with WebSocket servers.
 
 <a name="API_csend"></a>    
 *************************************************
 ### .send(subsys, cmd, args, callback)  
 
-Send the request message to Websocket server to request something or to ask the server to perform an operation.  
+Send the request message to the server for requesting something or asking the server to perform an operation.  
 
 **Arguments:**  
 
-1. `subSys` (_String_): Only 3 types accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this message going to.  
-2. `cmd` (_String_): Command Identifier corresponding to the API name. It can be found in the Command Name field of the [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request).  
-3. `args` (_Object_): A value-object that contains command arguments. Please see section [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) to learn more about the args data object.  
-4. `callback` (_Function_): `function (err, result) {}`. Get called when server respond to client with the results of the client asking for.  
+1. `subSys` (_String_): Only 3 types are accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this message referring to.  
+2. `cmd` (_String_): Command identifier, which is simply the API name. It can be found in the Command Name field of the [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request).  
+3. `args` (_Object_): A value-object with command arguments. Please see section [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) to learn more about the `args`.  
+4. `callback` (_Function_): `function (err, result) {}`. Get called when the server respond to this client with results of the client asking for.  
     * `'err'` (_Error_): Error object.  
-    * `'result'` (_Object_): result is an object of `{ status, data }`. `status` is corresponding to [RSP Status Code](https://github.com/freebirdjs/freebird-rpc/wiki/RSP-Status-Code). `data` is a response data object, you can refer to [Response Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#response) to see more detail.  
+    * `'result'` (_Object_): result is an object of `{ status, data }`, where `status` is a code defined by [RSP Status Code](https://github.com/freebirdjs/freebird-rpc/wiki/RSP-Status-Code) and `data` is a response object shaped with the [Response Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#response) definition.  
 
 **Returns:**  
 
@@ -254,7 +255,7 @@ rpcClient.send('net', 'getAllDevIds', { ncName: 'freebird-netcore-ble' }, functi
 *************************************************
 ### .on('open', function () {})  
 
-Emitted when the connection is open and ready to communicate.  
+Fires when the connection is open and ready for communication.  
 
 **Arguments of the listener**  
 
@@ -264,7 +265,7 @@ Emitted when the connection is open and ready to communicate.
 
 ```js  
 rpcClient.on('open', function () {
-    // You can communicate to RPC server
+    // You can now communicate with the RPC server
 });
 ```  
 
@@ -273,11 +274,11 @@ rpcClient.on('open', function () {
 *************************************************  
 ### .on('close', function (code, reason) {})  
 
-Emitted when the connection is closed.  
+Fires when the connection is closed.  
 
 **Arguments of the listener**  
 
-1. `code` (_Number_): `code` is a numeric value indicating the status code explaining why the connection has been closed.  
+1. `code` (_Number_): `code` is a numeric value to indicate the status code explaining why the connection has been closed.  
 2. `reason` (_String_): `reason` is a human-readable string explaining why the connection has been closed.  
 
 **Example:**  
@@ -293,14 +294,17 @@ rpcClient.on('close', function (code, reason) {
 *************************************************  
 ### .on('ind', function (msg) {})  
 
-Emitted when receiving an indication from websocket server side.  
+Fires when an indication received from the server.  
 
 **Arguments of the listener**  
 
-1. `msg` (_Object_): It is a message object with properties `'subsys'`, `'type'`, `'id'` and `'data'`  
-    * `subsys` (_String_): They are 'net', 'dev', and 'gad' to denote which subsystem is this indication coming from.  
+1. `msg` (_Object_): A message object with fields `'subsys'`, `'type'`, `'id'` and `'data'`  
+    * `subsys` (_String_): Can be 'net', 'dev', or 'gad' to denote which subsystem is this indication coming from.  
     * `type` (_String_): Indication types. Please see section [Indication types](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#IndTypes) for details.  
-    * `id` (_Number_): Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'`  
+    * `id` (_Number_): Id of the sender. 
+        - `id` is meaningless if `subsys === 'net'`.
+        - id is **device id** if `subsys === 'dev'`.
+        - id is **gadget id** if `subsys === 'gad'`  
     * `data` (_Object_): Data along with the indication. Please see section [Indication Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#indication) to learn more about the indication data format.  
 
 **Example:**  
