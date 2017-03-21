@@ -26,7 +26,7 @@ The concept of _**net**_, _**dev**_, and _**gad**_ subsystems in freebird framew
 <a name="Usage"></a>  
 ## 3. Usage  
 
-**freebird-rpc** exports its functionalities as a object, which contains two methods, createServer() and createClient().  
+**freebird-rpc** exports its functionalities as an object that has two methods `createServer()` and `createClient()` on it.  
 
 * Create a RPC server  
 
@@ -56,7 +56,7 @@ var rpcClient = fbRpc.createClient('ws://192.168.1.108:3000');
 <a name="API_server"></a>  
 ### .createServer(httpServer)  
 
-Create the RPC server with a WebSocket server.  
+Create the websocket RPC server on top of a http server.  
 
 **Arguments:**  
 
@@ -84,16 +84,16 @@ rpcServer = fbRpc.createServer(httpServer);
 *************************************************
 ### .createClient(addr[, options])  
 
-Create the RPC client with a WebSocket client.  
+Create the websocket RPC client.  
 
 **Arguments:**  
 
-1. `addr` (_String_): host address  
-2. `options` (_Object_): An object to set up the websocket client. Please refer to [ws.md](https://github.com/websockets/ws/blob/master/doc/ws.md#new-wswebsocketaddress-protocols-options) to see more detail about options.  
+1. `addr` (_String_): host address and port.  
+2. `options` (_Object_): An optional object to set up the websocket client. Please refer to websocket official [ws.md](https://github.com/websockets/ws/blob/master/doc/ws.md#new-wswebsocketaddress-protocols-options) for more details about this `options`.  
 
 **Returns:**  
 
-- (*Objects*): `rpcClient`  
+- (*Object*): `rpcClient`  
 
 **Example:**  
 
@@ -106,17 +106,17 @@ var rpcClient = fbRpc.createClient('ws://192.168.1.108:3000');
 *************************************************
 ## Server Class  
 
-`fbRpc.createServer()` returns an instance of this class. The instance, which is denoted as `rpcServer` in this document, and cotains a WebSocket server to do real-time bidirectional with WebSocket client.  
+`fbRpc.createServer()` returns an instance of this class. The instance, which is denoted as `rpcServer` in this document, is essentially a WebSocket server for real-time bidirectional communications with WebSocket clients.  
 
 <a name="API_ssend"></a> 
 *************************************************
 ### .send(msg, callback)  
 
-Send the response message to Websocket client with the results of the client asking for.  
+Send response message to the client with results of the client asking for.  
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must contains `clientId` and `data` properties. `clientId` is used to identify the client you want to send message to, and `data` is the message to transmit out which must follow [Response Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#response) and should be converts to a JSON string.  
+1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#response) definition, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
@@ -151,11 +151,11 @@ rpcServer.send({ clientId: 'client01', data: sendData }, function (err, bytes) {
 *************************************************
 ### .broadcast(msg, callback)  
 
-Broadcast the indication message to all WebSocket clients.  
+Broadcast the indication message to all clients.  
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must contains `data` property. `data` is the message to transmit out which must follow [Indication Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#indication) and should be converts to a JSON string.  
+1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#indication) definition, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
@@ -188,7 +188,7 @@ rpcServer.broadcast({ data: broadcastData }, function (err, bytes) {
 *************************************************  
 ### .on('message', function (msg) {})  
 
-The user can listen to the `'message'` event to receive the request message from WebSocket client.  
+The `'message'` event is triggered when the serve receives a request from the client.   
 
 **Arguments of the listener**  
 
