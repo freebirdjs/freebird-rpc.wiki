@@ -303,8 +303,8 @@ Fires when an indication received from the server.
     * `type` (_String_): Indication types. Please see section [Indication types](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#IndTypes) for details.  
     * `id` (_Number_): Id of the sender. 
         - `id` is meaningless if `subsys === 'net'`.
-        - id is **device id** if `subsys === 'dev'`.
-        - id is **gadget id** if `subsys === 'gad'`  
+        - `id` refers to **device id** if `subsys === 'dev'`.
+        - `id` refers to **gadget id** if `subsys === 'gad'`  
     * `data` (_Object_): Data along with the indication. Please see section [Indication Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#indication) to learn more about the indication data format.  
 
 **Example:**  
