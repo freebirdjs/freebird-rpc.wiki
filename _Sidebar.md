@@ -15,3 +15,6 @@
   - Event: [ind](#EVT_ind)
 
 **[5. REQ/RSP/IND Interfaces](#Interfaces)**  
+- [Request](#Request)  
+- [Response](#Response)  
+- [Indication](#Indication)  
