@@ -116,7 +116,7 @@ Send response message to the client with results of the client asking for.
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#response) definition, and it must be serialized to a JSON string when transmitting.  
+1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Data Object](#Response) definition, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
@@ -155,7 +155,7 @@ Broadcast the indication message to all clients.
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#indication) definition, and it must be serialized to a JSON string when transmitting.  
+1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Data Object](#indication) definition, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
@@ -192,7 +192,7 @@ The `'message'` event is triggered when the server receives a request from the c
 
 **Arguments of the listener**  
 
-1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the user determine which client sends the message, and `data` is the received message which will follow [Request Data Object](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) and be converted to a JSON string.  
+1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the user determine which client sends the message, and `data` is the received message which will follow [Request Data Object](#RequestData) and be converted to a JSON string.  
 
 **Example:**  
 
@@ -220,11 +220,11 @@ Send the request message to the server for requesting something or asking the se
 **Arguments:**  
 
 1. `subSys` (_String_): Only 3 types are accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this message referring to.  
-2. `cmd` (_String_): Command identifier, which is simply the API name. It can be found in the Command Name field of the [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request).  
-3. `args` (_Object_): A value-object with command arguments. Please see section [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) to learn more about the `args`.  
+2. `cmd` (_String_): Command identifier, which is simply the API name. It can be found in the Command Name field of the [Request Data Model](#RequestData).  
+3. `args` (_Object_): A value-object with command arguments. Please see section **Request Data Model** to learn more about the `args`.  
 4. `callback` (_Function_): `function (err, result) {}`. Get called when the server respond to this client with results of the client asking for.  
     * `'err'` (_Error_): Error object.  
-    * `'result'` (_Object_): result is an object of `{ status, data }`, where `status` is a code defined by [RSP Status Code](https://github.com/freebirdjs/freebird-rpc/wiki/RSP-Status-Code) and `data` is a response object shaped with the [Response Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#response) definition.  
+    * `'result'` (_Object_): result is an object of `{ status, data }`, where `status` is a code defined by [RSP Status Code](#StatusCode) and `data` is a response object shaped with the [Response Data Model](#ResponseData) definition.  
 
 **Returns:**  
 
@@ -300,12 +300,12 @@ Fires when an indication received from the server.
 
 1. `msg` (_Object_): A message object with fields `'subsys'`, `'type'`, `'id'` and `'data'`  
     * `subsys` (_String_): Can be 'net', 'dev', or 'gad' to denote which subsystem is this indication coming from.  
-    * `type` (_String_): Indication types. Please see section [Indication types](https://github.com/freebirdjs/freebird-rpc/wiki/Interfaces#IndTypes) for details.  
+    * `type` (_String_): Indication types. Please see section [Indication types](#IndTypes) for details.  
     * `id` (_Number_): Id of the sender. 
         - `id` is meaningless if `subsys === 'net'`.
         - `id` refers to **device id** if `subsys === 'dev'`.
         - `id` refers to **gadget id** if `subsys === 'gad'`  
-    * `data` (_Object_): Data along with the indication. Please see section [Indication Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#indication) to learn more about the indication data format.  
+    * `data` (_Object_): Data along with the indication. Please see section [Indication Data Model](#IndicationData) to learn more about the indication data format.  
 
 **Example:**  
 
@@ -340,7 +340,7 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
     | seq      | Number          | Sequence number of this REQ/RSP transaction                                                                               |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'`. It is noticed that id = 0 is reserved for the freebird web-Client and Server |
     | cmd      | String          | Command Identifier corresponding to the API name                                                                          |
-    | args     | Object          | A value-object that contains command arguments. Please see section [Request Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#request) to learn more about the `args` data object |
+    | args     | Object          | A value-object that contains command arguments. Please see section [Request Data Model](#RequestData) to learn more about the `args` data object |
   
 - **Message Example**:  
   
@@ -373,8 +373,8 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
     | seq      | Number          | Sequence number of this REQ/RSP transaction                                                                                        |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'`. It is noticed that id = 0 is reserved for the freebird web-Client and Server  |
     | cmd      | String          | Command Identifier corresponding to the API name                                                                                   |
-    | status   | Number          | [Status code of the response](https://github.com/freebirdjs/freebird-rpc/wiki/RSP-Status-Code#rsp-status-code)                                                                                           |
-    | data     | Depends         | Data along with the response. To learn more about the data format corresponding to each command, please see section [Response Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#response). |
+    | status   | Number          | [Status code of the response](#StatusCode)                                                                                         |
+    | data     | Depends         | Data along with the response. To learn more about the data format corresponding to each command, please see section [Response Data Model](#ResponseData). |
   
 - **Message Example**:  
   
@@ -407,7 +407,7 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
     | subsys   | String          | Only 3 types accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this indication coming from                            |
     | type     | String          | There are few types of indication accepted, such as 'attrsChanged'. Please see section [Indication types](#IndTypes) for details            |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'` |
-    | data     | Depends         | Data along with the indication. Please see section [Indication Data Model](https://github.com/freebirdjs/freebird-rpc/wiki/Data-Model#indication) to learn more about the indication data format  |
+    | data     | Depends         | Data along with the indication. Please see section [Indication Data Model](#IndicationData) to learn more about the indication data format  |
   
 <a name="IndTypes"></a>
 <br />  
@@ -501,7 +501,7 @@ The request message is an object with keys `{ __intf, subsys, seq, id, cmd, args
 | gad       | 'read'           | { id, attrName }         | Read an attribute on a gadget. **id** is the id of which gadget you like to read from. **attrName** is the attribute you like to read. For example, given `{ id: 2316, attrName: 'sensorValue' }` to read the sensed value attribute from a temperature sensor (the sensor is a gadget with id = 2316).                                                                                                                                                                                                                                                                                      |
 | gad       | 'write'          | { id, attrName, value }  | Write a value to an attribute on a gadget. **id** is the id of which gadget you like to write a value to. **attrName** is the attribute to be written. For example, given `{ id: 1314, attrName: 'onOff', value: 1 }` to turn on a light bulb (the light bulb is a gadget with id = 1314).                                                                                                                                                                                                                                                                                                   |
 | gad       | 'exec'           | { id, attrName[, params] } | Invoke a remote procedure on a gadget. **id** is the id of which gadget you like to perform its particular procedure. **attrName** is the attribute name of an executable procedure. **params** is an array of parameters given in order to meet the procedure signature. The signature depends on how a developer declare his(/her) own procedure. For example, given `{ id: 9, attrName: 'blink', params: [ 10, 500 ] }` to blink a LED on a gadget 10 times with 500ms interval.                                                                                                        |
-| gad       | 'writeReportCfg' | { id, attrName[, rptCfg](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#attribute-report-configuration-rptcfg-object) }    | Set the condition for an attribute reporting from a gadget.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| gad       | 'writeReportCfg' | { id, attrName[, rptCfg](#reportCfg) }    | Set the condition for an attribute reporting from a gadget.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | gad       | 'readReportCfg'  | { id, attrName }         | Get the report settings of an attribute on a gadget.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | gad       | 'getProps'       | { id[, propNames] }      | Get gadget meta-properties. **propNames** is an array of strings and each string is a meta-property name, i.e., given `{ id: 8, propNames: [ 'description' ] }`. All props will be returned if **propNames** is not given.                                                                                                                                                                                                                                                                                                                                                                   |
 | gad       | 'setProps'       | { id, props }            | Set gadget meta-properties. **props** is an object contains meta-properties to set, i.e., given `{ id: 12, props: { description: 'temperature sensor 3', installed: true } }`.                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -519,9 +519,9 @@ The response message is an object with keys `{ __intf, subsys, seq, id, cmd, sta
 |-----------|------------------|--------------------|------------------------------------------------------|--------------------------------------------------------|
 | net       | 'getAllDevIds'   | ids:Number[]       | Array of device identifiers                          | { ids: [ 1, 2, 3, 8, 12 ] }                            |
 | net       | 'getAllGadIds'   | ids:Number[]       | Array of gadget identifiers                          | { ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ] }               |
-| net       | 'getDevs'        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#device-information-devinfo-object), ...  ] }             |
-| net       | 'getGads'        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object) , ... ] }             |
-| net       | 'getNetcores'    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#netcore-information-ncinfo-object), ... ] }            |
+| net       | 'getDevs'        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](#devInfoObj), ...  ] }             |
+| net       | 'getGads'        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](#gadInfoObj) , ... ] }             |
+| net       | 'getNetcores'    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](#ncInfoObj), ... ] }            |
 | net       | 'getBlacklist'   | list:String[]      | Array of banned device permanent address             | { list: [ '0x00124b0001ce4b89', ... ] }                |
 | net       | 'permitJoin'     | -                  | Response contains no data                            | {}                                                     |
 | net       | 'maintain'       | -                  | Response contains no data                            | {}                                                     |
@@ -547,7 +547,7 @@ The response message is an object with keys `{ __intf, subsys, seq, id, cmd, sta
 | gad       | 'write'          | value:Depends      | The written value. Can be anything                   | { value: false }                                       |
 | gad       | 'exec'           | result:Depends     | The data returned by the procedure. Can be anything  | { result: 'completed' }                                |
 | gad       | 'writeReportCfg' | result: Boolean    | To show if the reporting configuration is written    | { result: true }                                       |
-| gad       | 'readReportCfg'  | cfg:Object         | Report settings object                               | { cfg: [rptCfg](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#attribute-report-configuration-rptcfg-object) }                          |
+| gad       | 'readReportCfg'  | cfg:Object         | Report settings object                               | { cfg: [rptCfg](#reportCfg) }                          |
 | gad       | 'getProps'       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mysensor1' } }                       |
 | gad       | 'setProps'       | -                  | Response contains no data                            | {}                                                     |
   
@@ -576,19 +576,19 @@ The indication message is an object with keys `{ __intf, subsys, type, id, data 
 | net     | 'bannedDevReporting'| `{ netcore:String, permAddr:String }`                          | A banned device is trying to report its attributes                                             |
 | net     | 'bannedGadReporting'| `{ netcore:String, permAddr:String, auxId:String \| Number }`  | A banned gadget is trying to report its attributes                                             |
 | dev     | 'error'             | `{ netcore:String, message: String }`                          | Device error occurs                                                                            |
-| dev     | 'devIncoming'       | [devInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#device-information-devinfo-object)                                         | A new device is incoming                                                                       |
+| dev     | 'devIncoming'       | [devInfo](#devInfoObj)                                         | A new device is incoming                                                                       |
 | dev     | 'devLeaving'        | `{ netcore:String, permAddr:String }`                          | A device is leaving                                                                            |
-| dev     | 'netChanged'        | [netInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#netcore-information-ncinfo-object)                                         | Network information of a device has changed                                                    |
+| dev     | 'netChanged'        | [netInfo](#ncInfoObj)                                          | Network information of a device has changed                                                    |
 | dev     | 'statusChanged'     | `{ status:String }`                                            | Status of a device has changed. The status can be 'online', 'sleep', 'offline', and 'unknown'  |
-| dev     | 'propsChanged'      | [devInfo.props](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#devPropsObj)                                  | Meta-property(ies) of a device has changed                                                     |
-| dev     | 'attrsChanged'      | [devInfo.attrs](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#devAttrsObj)                                  | Attribue(s) on a device has changed                                                            |
+| dev     | 'propsChanged'      | [devInfo.props](#devPropsObj)                                  | Meta-property(ies) of a device has changed                                                     |
+| dev     | 'attrsChanged'      | [devInfo.attrs](#devAttrsObj)                                  | Attribue(s) on a device has changed                                                            |
 | gad     | 'error'             | `{ netcore:String, message: String }`                          | Gadget error occurs                                                                            |
-| gad     | 'gadIncoming'       | [gadInfo](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadget-information-gadinfo-object)                                         | A new gadget is incoming                                                                       |
+| gad     | 'gadIncoming'       | [gadInfo](#gadInfoObj)                                         | A new gadget is incoming                                                                       |
 | gad     | 'gadLeaving'        | `{ netcore:String, permAddr:String, auxId:String \| Number }`  | A gadget is leaving                                                                            |
-| gad     | 'panelChanged'      | [gadInfo.pannel](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadPanelObj)                                 | Panel information of a gadget has changed                                                      |
-| gad     | 'propsChanged'      | [gadInfo.props](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadPropsObj)                                  | Meta-property(ies) of a gadget has changed                                                     |
-| gad     | 'attrsChanged'      | [gadInfo.attrs](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadAttrsObj)                                  | Attribue(s) on a gadget has changed                                                            |
-| gad     | 'attrsReport'       | [gadInfo.attrs](https://github.com/freebirdjs/freebird-rpc/wiki/Appendix#gadAttrsObj)                                  | A report message of certain attribute(s) on a gadget                                           |
+| gad     | 'panelChanged'      | [gadInfo.pannel](#gadPanelObj)                                 | Panel information of a gadget has changed                                                      |
+| gad     | 'propsChanged'      | [gadInfo.props](#gadPropsObj)                                  | Meta-property(ies) of a gadget has changed                                                     |
+| gad     | 'attrsChanged'      | [gadInfo.attrs](#gadAttrsObj)                                  | Attribue(s) on a gadget has changed                                                            |
+| gad     | 'attrsReport'       | [gadInfo.attrs](#gadAttrsObj)                                  | A report message of certain attribute(s) on a gadget                                           |
 
 * Indication Example: indMsg of 'permitJoining'  
 
