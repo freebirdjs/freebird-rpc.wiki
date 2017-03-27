@@ -30,3 +30,4 @@
 - [gadInfo object](#gadInfoObj)  
 - [rptCfg object](#reportCfg)  
 - [Gadget classId](#gadClasses)  
+- [Status Code](#StatusCode)  
