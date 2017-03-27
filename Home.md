@@ -466,7 +466,7 @@ The message data model presents the `args` and `data` formats in the REQ/RSP/IND
 <a name="RequestData"></a>
 <br />  
 *************************************************  
-### Request  
+### Request Data Model  
   
 The request message is an object with keys `{ __intf, subsys, seq, id, cmd, args }`. The following table gives the details of each API.  
   
@@ -511,7 +511,7 @@ The request message is an object with keys `{ __intf, subsys, seq, id, cmd, args
 <a name="ResponseData"></a>
 <br />  
 *************************************************  
-### Response  
+### Response Data Model  
   
 The response message is an object with keys `{ __intf, subsys, seq, id, cmd, status, data }`, where `status` shows if the request is successful, the `data` field contains the respond data according to the request, and `data` will always be an object which will be empty if the request is unsuccessful.  
   
@@ -559,7 +559,7 @@ The response message is an object with keys `{ __intf, subsys, seq, id, cmd, sta
 <a name="IndicationData"></a>
 <br />  
 *************************************************  
-### Indication  
+### Indication Data Model  
   
 The indication message is an object with keys `{ __intf, subsys, type, id, data }`, where `type` shows the type of indication, and the `data` field contains indication data which is an object.  
 
@@ -572,9 +572,9 @@ The indication message is an object with keys `{ __intf, subsys, type, id, data 
 | net     | 'disabled'          | `{ netcore:String }`                                           | A netcore is disabled                                                                          |
 | net     | 'permitJoining'     | `{ netcore:String, timeLeft:Number }`                          | A netcore is now allowing or disallowing devices to join the network                           |
 | net     | 'bannedDevIncoming' | `{ netcore:String, permAddr:String }`                          | A banned device is trying to join the network                                                  |
-| net     | 'bannedGadIncoming' | `{ netcore:String, permAddr:String, auxId:String \| Number }`  | A banned gadget is trying to join the network                                                  |
+| net     | 'bannedGadIncoming' | `{ netcore:String, permAddr:String, auxId:String | Number }`   | A banned gadget is trying to join the network                                                  |
 | net     | 'bannedDevReporting'| `{ netcore:String, permAddr:String }`                          | A banned device is trying to report its attributes                                             |
-| net     | 'bannedGadReporting'| `{ netcore:String, permAddr:String, auxId:String \| Number }`  | A banned gadget is trying to report its attributes                                             |
+| net     | 'bannedGadReporting'| `{ netcore:String, permAddr:String, auxId:String | Number }`   | A banned gadget is trying to report its attributes                                             |
 | dev     | 'error'             | `{ netcore:String, message: String }`                          | Device error occurs                                                                            |
 | dev     | 'devIncoming'       | [devInfo](#devInfoObj)                                         | A new device is incoming                                                                       |
 | dev     | 'devLeaving'        | `{ netcore:String, permAddr:String }`                          | A device is leaving                                                                            |
@@ -584,7 +584,7 @@ The indication message is an object with keys `{ __intf, subsys, type, id, data 
 | dev     | 'attrsChanged'      | [devInfo.attrs](#devAttrsObj)                                  | Attribue(s) on a device has changed                                                            |
 | gad     | 'error'             | `{ netcore:String, message: String }`                          | Gadget error occurs                                                                            |
 | gad     | 'gadIncoming'       | [gadInfo](#gadInfoObj)                                         | A new gadget is incoming                                                                       |
-| gad     | 'gadLeaving'        | `{ netcore:String, permAddr:String, auxId:String \| Number }`  | A gadget is leaving                                                                            |
+| gad     | 'gadLeaving'        | `{ netcore:String, permAddr:String, auxId:String | Number }`   | A gadget is leaving                                                                            |
 | gad     | 'panelChanged'      | [gadInfo.pannel](#gadPanelObj)                                 | Panel information of a gadget has changed                                                      |
 | gad     | 'propsChanged'      | [gadInfo.props](#gadPropsObj)                                  | Meta-property(ies) of a gadget has changed                                                     |
 | gad     | 'attrsChanged'      | [gadInfo.attrs](#gadAttrsObj)                                  | Attribue(s) on a gadget has changed                                                            |
