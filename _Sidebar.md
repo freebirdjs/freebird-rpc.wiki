@@ -15,14 +15,14 @@
   - Event: [ind](#EVT_ind)
 
 **[5. Messaging Interface](#Interfaces)**  
-- [Request](#Request)  
-- [Response](#Response)  
-- [Indication](#Indication)  
+- [Request Message](#Request)  
+- [Response Message](#Response)  
+- [Indication Message](#Indication)  
   
 **[6. Message Data Model](#DataModel)**  
-- [Request](#RequestData)  
-- [Response](#ResponseData)  
-- [Indication](#IndicationData)  
+- [Request Model](#RequestData)  
+- [Response Model](#ResponseData)  
+- [Indication Model](#IndicationData)  
 
 **[7. Appendix](#Appendix)**  
 - [ncInfo object](#ncInfoObj)  
