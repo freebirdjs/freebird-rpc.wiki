@@ -14,7 +14,7 @@
   - Event: [close](#EVT_close)
   - Event: [ind](#EVT_ind)
 
-**[5. Message Interface](#Interfaces)**  
+**[5. Messaging Interface](#Interfaces)**  
 - [Request](#Request)  
 - [Response](#Response)  
 - [Indication](#Indication)  
