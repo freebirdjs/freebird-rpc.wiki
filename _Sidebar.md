@@ -18,3 +18,8 @@
 - [Request](#Request)  
 - [Response](#Response)  
 - [Indication](#Indication)  
+  
+**[6. REQ/RSP/IND Message Data Model](#DataModel)**  
+- [Request](#RequestData)  
+- [Response](#ResponseData)  
+- [Indication](#IndicationData)  
