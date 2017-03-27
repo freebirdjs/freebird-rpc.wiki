@@ -23,3 +23,10 @@
 - [Request](#RequestData)  
 - [Response](#ResponseData)  
 - [Indication](#IndicationData)  
+
+**[7. Appendix](#Appendix)**  
+- [ncInfo](#ncInfoObj)  
+- [devInfo object](#devInfoObj)  
+- [gadInfo object](#gadInfoObj)  
+- [rptCfg object](#reportCfg)  
+- [Gadget classId](#gadClasses)  
