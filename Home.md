@@ -847,6 +847,55 @@ The indication message is an object with keys `{ __intf, subsys, type, id, data 
 ********************************************
 ## 7. Appendix  
   
+<a name="ncInfoObj"></a>
+<br />
+********************************************
+### Netcore Information (ncInfo) Object
+  
+* Properties  
+  
+    | Property        | Type            | Description                                                                                      |
+    |-----------------|-----------------|--------------------------------------------------------------------------------------------------|
+    | name            | String          | Netcore name                                                                                     |
+    | enabled         | Boolean         | Is this netcore enabled?                                                                         |
+    | protocol        | Object          | Network protocol of this netcore.                                                          |
+    | startTime       | Number          | Start time of this netcore. (UNIX time in secs)                                                  |
+    | traffic         | Object          | Accumulated inbound and outbound data since netcore started. { in: { hits: 6, bytes: 24 }, out: { hits: 3, bytes: 30 } } (unit: bytes)  |
+    | numDevs         | Number          | Number of devices managed by this netcore                                                        |
+    | numGads         | Number          | Number of gadgets managed by this netcore                                                        |
+  
+* Example  
+  
+    ```js
+    {
+        name: 'zigbee-core',
+        enabled: true,
+        protocol: {              // required
+            phy: 'ieee802.15.4', // required, physical layer
+            dll: '',             // optional, data link layer
+            nwk: 'zigbee',       // required, network layer
+            tl: '',              // optional, transportation layer
+            sl: '',              // optional, session layer
+            pl: '',              // optional, presentation layer
+            apl: 'zcl',          // optional, application layer
+        },
+        startTime: 1458008208,
+        defaultJoinTime: 180,
+        traffic: {
+            in: {
+                hits: 6,
+                bytes: 24
+            },
+            out: {
+                hits: 3,
+                bytes: 30
+            }
+        },
+        numDevs: 32,
+        numGads: 46
+    }
+    ```
+
 <a name="devInfoObj"></a>
 <br />
 ********************************************
@@ -1018,84 +1067,7 @@ The indication message is an object with keys `{ __intf, subsys, type, id, data 
     }
     ```
   
-<a name="ncInfoObj"></a>
-<br />
-********************************************
-### Netcore Information (ncInfo) Object
   
-* Properties  
-  
-    | Property        | Type            | Description                                                                                      |
-    |-----------------|-----------------|--------------------------------------------------------------------------------------------------|
-    | name            | String          | Netcore name                                                                                     |
-    | enabled         | Boolean         | Is this netcore enabled?                                                                         |
-    | protocol        | Object          | Network protocol of this netcore.                                                          |
-    | startTime       | Number          | Start time of this netcore. (UNIX time in secs)                                                  |
-    | traffic         | Object          | Accumulated inbound and outbound data since netcore started. { in: { hits: 6, bytes: 24 }, out: { hits: 3, bytes: 30 } } (unit: bytes)  |
-    | numDevs         | Number          | Number of devices managed by this netcore                                                        |
-    | numGads         | Number          | Number of gadgets managed by this netcore                                                        |
-  
-* Example  
-  
-    ```js
-    {
-        name: 'zigbee-core',
-        enabled: true,
-        protocol: {              // required
-            phy: 'ieee802.15.4', // required, physical layer
-            dll: '',             // optional, data link layer
-            nwk: 'zigbee',       // required, network layer
-            tl: '',              // optional, transportation layer
-            sl: '',              // optional, session layer
-            pl: '',              // optional, presentation layer
-            apl: 'zcl',          // optional, application layer
-        },
-        startTime: 1458008208,
-        defaultJoinTime: 180,
-        traffic: {
-            in: {
-                hits: 6,
-                bytes: 24
-            },
-            out: {
-                hits: 3,
-                bytes: 30
-            }
-        },
-        numDevs: 32,
-        numGads: 46
-    }
-    ```
-
-  
-<a name="gadClasses"></a>
-<br />
-********************************************
-### Gadget Classes
-
-Freebird framework uses the class property on a gadget to define its application. The classes are Smart Object Identfiers defined by [IPSO SmartObject Guideline(Smart Objects Starter Pack1.0)](http://www.ipso-alliance.org/smart-object-guidelines/). Here is the table of Object ids from [lwm2m-id](https://github.com/simenkid/lwm2m-id#5-table-of-identifiers) library.
-
-| Class Name                 | Description            |
-|----------------------------|------------------------|
-| 'dIn'                      | Digital Input          |
-| 'dOut'                     | Digital Output         |
-| 'aIn'                      | Analogue Input         |
-| 'aOut'                     | Analogue Output        |
-| 'generic'                  | Generic Sensor         |
-| 'illuminance'              | Illuminance Sensor     |
-| 'presence'                 | Presence Sensor        |
-| 'temperature'              | Temperature Sensor     |
-| 'humidity'                 | Humidity Sensor        |
-| 'pwrMea'                   | Power Measurement      |
-| 'actuation'                | Actuation              |
-| 'setPoint'                 | Set Point              |
-| 'loadCtrl'                 | Load Control           |
-| 'lightCtrl'                | Light Control          |
-| 'pwrCtrl'                  | Power Control          |
-| 'accelerometer'            | Accelerometer          |
-| 'magnetometer'             | Magnetometer           |
-| 'barometer'                | Barometer              |
-
 <a name="reportCfg"></a>
 <br />
 ********************************************
@@ -1174,3 +1146,65 @@ Freebird framework uses the class property on a gadget to define its application
         enable: false
     }
     ```
+
+<a name="gadClasses"></a>
+<br />
+********************************************
+### Gadget Classes
+
+Freebird framework uses the `classId` property on a gadget to define its application. The classes are Smart Object Identfiers defined by [IPSO SmartObject Guideline(Smart Objects Starter Pack1.0)](http://www.ipso-alliance.org/smart-object-guidelines/). Here is the table of Object ids from [lwm2m-id](https://github.com/simenkid/lwm2m-id#5-table-of-identifiers) library.
+
+| Class Id                   | Description              |
+|----------------------------|--------------------------|
+| 'dIn'                      | Digital Input            |
+| 'dOut'                     | Digital Output           |
+| 'aIn'                      | Analogue Input           |
+| 'aOut'                     | Analogue Output          |
+| 'generic'                  | Generic Sensor           |
+| 'illuminance'              | Illuminance Sensor       |
+| 'presence'                 | Presence Sensor          |
+| 'temperature'              | Temperature Sensor       |
+| 'humidity'                 | Humidity Sensor          |
+| 'pwrMea'                   | Power Measurement        |
+| 'actuation'                | Actuation                |
+| 'setPoint'                 | Set Point                |
+| 'loadCtrl'                 | Load Control             |
+| 'lightCtrl'                | Light Control            |
+| 'pwrCtrl'                  | Power Control            |
+| 'accelerometer'            | Accelerometer            |
+| 'magnetometer'             | Magnetometer             |
+| 'barometer'                | Barometer                |
+| 'voltage'                  | Voltage                  |
+| 'current'                  | Current                  |
+| 'frequency'                | Frequency                |
+| 'depth'                    | Depth                    |
+| 'percentage'               | Percentage               |
+| 'altitude'                 | Altitude                 |
+| 'load'                     | Load                     |
+| 'pressure'                 | Pressure                 |
+| 'loudness'                 | Loudness                 |
+| 'concentration'            | Concentration            |
+| 'acidity'                  | Acidity                  |
+| 'conductivity'             | Conductivity             |
+| 'power'                    | Power                    |
+| 'powerFactor'              | Power Factor             |
+| 'distance'                 | Distance                 |
+| 'energy'                   | Energy                   |
+| 'direction'                | Direction                |
+| 'time'                     | Time                     |
+| 'gyrometer'                | Gyrometer                |
+| 'colour'                   | Colour                   |
+| 'gpsLocation'              | GPS Location             |
+| 'positioner'               | Positioner               |
+| 'buzzer'                   | Buzzer                   |
+| 'audioClip'                | Audio Clip               |
+| 'timer'                    | Timer                    |
+| 'addressableTextDisplay'   | Addressable Text Display |
+| 'onOffSwitch'              | On/Off Switch            |
+| 'levelControl'             | Level Controller         |
+| 'upDownControl'            | Up/Down Controller       |
+| 'multipleAxisJoystick'     | Multiple Axis Joystick   |
+| 'rate'                     | Rate                     |
+| 'pushButton'               | Push Button              |
+| 'multistateSelector'       | Multi-state Selector     |
+
