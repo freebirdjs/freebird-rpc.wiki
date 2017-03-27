@@ -116,7 +116,7 @@ Send response message to the client with results of the client asking for.
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Data Object](#Response) definition, and it must be serialized to a JSON string when transmitting.  
+1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Message](#Response) definition, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
@@ -155,7 +155,7 @@ Broadcast the indication message to all clients.
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Data Object](#indication) definition, and it must be serialized to a JSON string when transmitting.  
+1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Message](#Indication) definition, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
