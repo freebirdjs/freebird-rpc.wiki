@@ -25,7 +25,7 @@
 - [Indication](#IndicationData)  
 
 **[7. Appendix](#Appendix)**  
-- [ncInfo](#ncInfoObj)  
+- [ncInfo object](#ncInfoObj)  
 - [devInfo object](#devInfoObj)  
 - [gadInfo object](#gadInfoObj)  
 - [rptCfg object](#reportCfg)  
