@@ -1208,3 +1208,24 @@ Freebird framework uses the `classId` property on a gadget to define its applica
 | 'pushButton'               | Push Button              |
 | 'multistateSelector'       | Multi-state Selector     |
 
+<a name="StatusCode"></a>
+<br />
+********************************************
+### Response Status Code
+
+| Code                       | Description           |
+|----------------------------|-----------------------|
+| 200                        | OK                    |
+| 201                        | Created               |
+| 202                        | Deleted               |
+| 204                        | Changed               |
+| 205                        | Content               |
+| 400                        | Bad Request           |
+| 401                        | Unauthorized          |
+| 403                        | Forbidden             |
+| 404                        | Not Found             |
+| 405                        | Method Not Allowed    |
+| 408                        | Timeout               |
+| 409                        | Conflict              |
+| 500                        | Internal Server Error |
+  
