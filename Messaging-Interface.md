@@ -2,21 +2,20 @@
 
   
 In freebird, the web-Client and Server are communicating with each other through websocket along with a JSON message. 
-The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the interface.  
+The value of `__intf` field in the message must be be `'REQ'`, `'RSP'` or `'IND'` to denote the messaging interface.  
   
 <a name="Request"></a>
 <br />  
 *************************************************  
 ### Request Message  
   
-- **Direction**: Client sends to Server to request something or to ask the server to perform an operation.  
-- **Interface**: __intf = 'REQ'  
+- **Direction**: [C2S] Client sends to Server to request something or to ask the server to perform an operation.  
 - **Message keys**: `{ __intf, subsys, seq, id, cmd, args }`  
   
     | Property | Type            | Description                                                                                                               |
     |----------|-----------------|---------------------------------------------------------------------------------------------------------------------------|
-    | __intf   | String          | 'REQ'                                                                                                                     |
-    | subsys   | String          | Only 3 types accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this message going to                |
+    | __intf   | String          | `'REQ'`                                                                                                                   |
+    | subsys   | String          | Only 3 types accepted. They are `'net'`, `'dev'`, and `'gad'` to denote which subsystem is this message going to          |
     | seq      | Number          | Sequence number of this REQ/RSP transaction                                                                               |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'`. It is noticed that id = 0 is reserved for the freebird web-Client and Server |
     | cmd      | String          | Command Identifier corresponding to the API name                                                                          |
@@ -42,14 +41,13 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
 *************************************************  
 ### Response Message 
   
-- **Direction**: Server responds to Client with the results of the client asking for.  
-- **Interface**: __intf = 'RSP'  
+- **Direction**: [S2C] Server responds to Client with result of the client asking for.  
 - **Message keys**: `{ __intf, subsys, seq, id, cmd, status, data }`  
   
     | Property | Type            | Description                                                                                                                        |
     |----------|-----------------|------------------------------------------------------------------------------------------------------------------------------------|
-    | __intf   | String          | 'RSP'                                                                                                                              |
-    | subsys   | String          | Only 3 types accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this message coming from                      |
+    | __intf   | String          | `'RSP'`                                                                                                                            |
+    | subsys   | String          | Only 3 types accepted. They are `'net'`, `'dev'`, and `'gad'` to denote which subsystem is this message coming from                |
     | seq      | Number          | Sequence number of this REQ/RSP transaction                                                                                        |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'`. It is noticed that id = 0 is reserved for the freebird web-Client and Server  |
     | cmd      | String          | Command Identifier corresponding to the API name                                                                                   |
@@ -65,7 +63,7 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
         seq: 17,
         id: 0,
         cmd: 'getAllDevIds',
-        status: 0,
+        status: 205,
         data: {
             ids: [ 2, 4, 18, 61 ]
         }
@@ -77,22 +75,22 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
 *************************************************  
 ### Indication Message 
   
-- **Direction**: Server indicates Client  
-- **Interface**: __intf = 'IND'  
+- **Direction**: [S2Cs] Server indicates Client(s)  
 - **Message keys**: `{ __intf, subsys, type, id, data }`  
 
     | Property | Type            | Description                                                                                                                                 |
     |----------|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-    | __intf   | String          | 'IND'                                                                                                                                       |
-    | subsys   | String          | Only 3 types accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this indication coming from                            |
-    | type     | String          | There are few types of indication accepted, such as 'attrsChanged'. Please see section [Indication types](#IndTypes) for details            |
+    | __intf   | String          | `'IND'`                                                                                                                                     |
+    | subsys   | String          | Only 3 types accepted. They are `'net'`, `'dev'`, and `'gad'` to denote which subsystem is this indication coming from                      |
+    | type     | String          | There are few types of indication accepted, such as `'attrsChanged'`. Please see section [Indication types](#IndTypes) for details          |
     | id       | Number          | Id of the sender. id is meaningless if `subsys === 'net'`. id is **device id** if `subsys === 'dev'`. id is **gadget id** if `subsys === 'gad'` |
     | data     | Depends         | Data along with the indication. Please see section [Indication Data Model](#IndicationData) to learn more about the indication data format  |
   
+
 <a name="IndTypes"></a>
 <br />  
 *************************************************  
-- **Indication types**:  
+### Indication types
    
     | subsys  | Indication Type      | Description                                                                                    |
     |---------|----------------------|------------------------------------------------------------------------------------------------|
@@ -140,4 +138,3 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
 <br />
   
 <br />
-  
