@@ -26,7 +26,7 @@
   - ['message'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_msg) event
 
 **Messaging Interface**  
-* [Request](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface#Request)  
+* [Request](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface)  
 * [Response](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface#Response)  
 * [Indication](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface#Indication)  
   - [Ind Types](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface#IndTypes)
