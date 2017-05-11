@@ -8,8 +8,8 @@
 
 **Usage**
 
-* [Installation]()
-* [Usage]()
+* [Installation](https://github.com/freebirdjs/freebird-rpc/wiki#Installation)
+* [Usage](https://github.com/freebirdjs/freebird-rpc/wiki#Usage)
 
 **APIs & Events**
 
