@@ -35,7 +35,7 @@
 - [Response](#ResponseData)  
 - [Indication](#IndicationData)  
 
-**[Appendix](#Appendix)**  
+**Appendix**  
 - Data Objects
   - [ncInfo object](#ncInfoObj)  
   - [devInfo object](#devInfoObj)  
