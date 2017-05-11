@@ -92,32 +92,32 @@ The value of `__intf` field in the message must be be `'REQ'`, `'RSP'` or `'IND'
 *************************************************  
 ### Indication types
    
-    | subsys  | Indication Type      | Description                                                                                    |
-    |---------|----------------------|------------------------------------------------------------------------------------------------|
-    | net     | 'error'              | Netcore error occurs                                                                           |
-    | net     | 'started'            | A netcore is started                                                                           |
-    | net     | 'stopped'            | A netcore is stopped                                                                           |
-    | net     | 'enabled'            | A netcore is enabled                                                                           |
-    | net     | 'disabled'           | A netcore is disabled                                                                          |
-    | net     | 'permitJoining'      | A netcore is now allowing devices to join the network                                          |
-    | net     | 'bannedDevIncoming'  | A banned device is trying to join the network                                                  |
-    | net     | 'bannedGadIncoming'  | A banned gadget is trying to join the network                                                  |
-    | net     | 'bannedDevReporting' | A banned device is trying to report its attributes                                             |
-    | net     | 'bannedGadReporting' | A banned gadget is trying to report its attributes                                             |
-    | dev     | 'error'              | Device error occurs                                                                            |
-    | dev     | 'devIncoming'        | A new device is incoming                                                                       |
-    | dev     | 'devLeaving'         | A device is leaving                                                                            |
-    | dev     | 'netChanged'         | Network information of a device has changed                                                    |
-    | dev     | 'statusChanged'      | Status of a device has changed. The status can be 'online', 'sleep', 'offline', and 'unknown'  |
-    | dev     | 'propsChanged'       | Meta-property(ies) of a device has changed                                                     |
-    | dev     | 'attrsChanged'       | Attribue(s) on a device has changed                                                            |
-    | gad     | 'error'              | Gadget error occurs                                                                            |
-    | gad     | 'gadIncoming'        | A new gadget is incoming                                                                       |
-    | gad     | 'gadLeaving'         | A gadget is leaving                                                                            |
-    | gad     | 'panelChanged'       | Panel information of a gadget has changed                                                      |
-    | gad     | 'propsChanged'       | Meta-property(ies) of a gadget has changed                                                     |
-    | gad     | 'attrsChanged'       | Attribue(s) on a gadget has changed                                                            |
-    | gad     | 'attrsReport'        | A report message of certain attribute(s) on a gadget                                           |
+| subsys  | Indication Type      | Description                                                                                    |
+|---------|----------------------|------------------------------------------------------------------------------------------------|
+| net     | 'error'              | Netcore error occurs                                                                           |
+| net     | 'started'            | A netcore is started                                                                           |
+| net     | 'stopped'            | A netcore is stopped                                                                           |
+| net     | 'enabled'            | A netcore is enabled                                                                           |
+| net     | 'disabled'           | A netcore is disabled                                                                          |
+| net     | 'permitJoining'      | A netcore is now allowing devices to join the network                                          |
+| net     | 'bannedDevIncoming'  | A banned device is trying to join the network                                                  |
+| net     | 'bannedGadIncoming'  | A banned gadget is trying to join the network                                                  |
+| net     | 'bannedDevReporting' | A banned device is trying to report its attributes                                             |
+| net     | 'bannedGadReporting' | A banned gadget is trying to report its attributes                                             |
+| dev     | 'error'              | Device error occurs                                                                            |
+| dev     | 'devIncoming'        | A new device is incoming                                                                       |
+| dev     | 'devLeaving'         | A device is leaving                                                                            |
+| dev     | 'netChanged'         | Network information of a device has changed                                                    |
+| dev     | 'statusChanged'      | Status of a device has changed. The status can be 'online', 'sleep', 'offline', and 'unknown'  |
+| dev     | 'propsChanged'       | Meta-property(ies) of a device has changed                                                     |
+| dev     | 'attrsChanged'       | Attribue(s) on a device has changed                                                            |
+| gad     | 'error'              | Gadget error occurs                                                                            |
+| gad     | 'gadIncoming'        | A new gadget is incoming                                                                       |
+| gad     | 'gadLeaving'         | A gadget is leaving                                                                            |
+| gad     | 'panelChanged'       | Panel information of a gadget has changed                                                      |
+| gad     | 'propsChanged'       | Meta-property(ies) of a gadget has changed                                                     |
+| gad     | 'attrsChanged'       | Attribue(s) on a gadget has changed                                                            |
+| gad     | 'attrsReport'        | A report message of certain attribute(s) on a gadget                                           |
 
 
 - **Message Example**:  
