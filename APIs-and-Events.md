@@ -1,7 +1,60 @@
-a name="APIs"></a>  
-## 4. APIs and Events  
+<br />
+  
+**freebird-rpc** exports its functionalities with two methods createServer() and createClient() to create a RPC server and a client, respectively. The **_Server class is used by the freebird framework_**, and the Client class is for app developers.  
+
+
+### Client and Server Creation
+
+| API                                     | Description                                                                                    |
+|-----------------------------------------|------------------------------------------------------------------------------------------------|
+| [createClient()](#API_client)           | Create the websocket RPC client.                                                               |
+| [createServer()](#API_server)           | Create the websocket RPC server on top of a http server.                                       |
+
+### Client Class
+
+| API and Event                           | Description                                                                                    |
+|-----------------------------------------|------------------------------------------------------------------------------------------------|
+| [send()](#API_csend)                    | Send request to the freefird server.                                                           |
+| ['open'](#EVT_open)                     | Fires when the connection is open and ready for communication.                                 |
+| ['close'](#EVT_close)                   | Fires when the connection is closed.                                                           |
+| ['ind'](#EVT_ind)                       | Fires when an indication received from the freefird server.                                    |
+
+
+### Server Class
+
+| API and Event                           | Description                                                                                    |
+|-----------------------------------------|------------------------------------------------------------------------------------------------|
+| [send()](#API_ssend)                    | Send response to the client with results of the client asking for.                             |
+| [broadcast()](#API_broadcast)           | Broadcast the indication message to all clients.                                               |
+| ['message'](#EVT_msg)                   | Triggered when the server receives a request from the client.                                  |
+
+
+<a name="API_client"></a>  
+<br/>
+*************************************************
+### .createClient(addr[, options])  
+
+Create the websocket RPC client.  
+
+**Arguments:**  
+
+1. `addr` (_String_): host address and port.  
+2. `options` (_Object_): An optional object to set up the websocket client. Please refer to websocket official [ws.md](https://github.com/websockets/ws/blob/master/doc/ws.md#new-wswebsocketaddress-protocols-options) for more details about this `options`.  
+
+**Returns:**  
+
+- (*Object*): `rpcClient`  
+
+**Example:**  
+
+```js
+var rpcClient = fbRpc.createClient('ws://192.168.1.108:3000');
+```
+
 
 <a name="API_server"></a>  
+<br/>
+*************************************************
 ### .createServer(httpServer)  
 
 Create the websocket RPC server on top of a http server.  
@@ -26,132 +79,7 @@ httpServer = http.createServer().listen(3000);
 rpcServer = fbRpc.createServer(httpServer);
 ```
 
-<a name="API_client"></a>  
-<br/>
-*************************************************
-### .createClient(addr[, options])  
-
-Create the websocket RPC client.  
-
-**Arguments:**  
-
-1. `addr` (_String_): host address and port.  
-2. `options` (_Object_): An optional object to set up the websocket client. Please refer to websocket official [ws.md](https://github.com/websockets/ws/blob/master/doc/ws.md#new-wswebsocketaddress-protocols-options) for more details about this `options`.  
-
-**Returns:**  
-
-- (*Object*): `rpcClient`  
-
-**Example:**  
-
-```js
-var rpcClient = fbRpc.createClient('ws://192.168.1.108:3000');
-```
-
-<a name="Server"></a> 
-<br/>
-*************************************************
-## Server Class  
-
-`fbRpc.createServer()` returns an instance of the Server class. The instance, which is denoted as `rpcServer` in this document, is essentially a WebSocket server for real-time bidirectional communications with WebSocket clients.  
-
-<a name="API_ssend"></a> 
-*************************************************
-### .send(msg, callback)  
-
-Send response message to the client with results of the client asking for.  
-
-**Arguments:**  
-
-1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Message](#Response) format, and it must be serialized to a JSON string when transmitting.  
-2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
-
-**Returns:**  
-
-- (_None_)  
-
-**Example:**  
-
-```js
-var sendData = {
-    __intf: 'RSP',
-    subsys: 'net',
-    seq: 5,
-    id: null,
-    cmd: 'getAllDevIds',
-    status: 205,
-    data: {
-        ids: [ 1, 2, 3, 8, 12 ]
-    }
-};
-
-sendData = JSON.stringify(sendData);
-
-rpcServer.send({ clientId: 'client01', data: sendData }, function (err, bytes) {
-    if (err)
-        console.log(err);
-    else
-        console.log(bytes + ' bytes were sent');
-});
-```
-
-<a name="API_broadcast"></a>
-<br />  
-*************************************************
-### .broadcast(msg, callback)  
-
-Broadcast the indication message to all clients.  
-
-**Arguments:**  
-
-1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Message](#Indication) format, and it must be serialized to a JSON string when transmitting.  
-2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
-
-**Returns:**  
-
-- (_None_)  
-
-**Example:**  
-
-```js
-var broadcastData = {
-    __intf: 'IND',
-    subsys: 'net',
-    type: 'started',
-    id: null,
-    data: { netcore: 'freebird-netcore-ble' }
-};
-
-broadcastData = JSON.stringify(broadcastData);
-
-rpcServer.broadcast({ data: broadcastData }, function (err, bytes) {
-    if (err)
-        console.log(err);
-    else
-        console.log(bytes + ' bytes were sent');
-});
-```
-
-<a name="EVT_msg"></a>  
-<br />  
-*************************************************  
-### .on('message', function (msg) {})  
-
-The `'message'` event is triggered when the server receives a request from the client.   
-
-**Arguments of the listener**  
-
-1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the freebird determine which client sends the message, and `data` is the received message which is the serialized JSON string of [Request Data Object](#RequestData).  
-
-**Example:**  
-
-```js
-rpcServer.on('message', function (msg) {
-    console.log(msg.data);  // a JSON string
-
-    msg.data = JSON.parse(msg.data);    // parse to an object
-});
-```
+## Client Class
 
 <a name="Client"></a> 
 <br/>
@@ -265,3 +193,111 @@ rpcClient.on('ind', function (msg) {
     console.log(msg);
 });
 ```  
+
+## Server Class
+
+<a name="Server"></a> 
+<br/>
+*************************************************
+## Server Class  
+
+`fbRpc.createServer()` returns an instance of the Server class. The instance, which is denoted as `rpcServer` in this document, is essentially a WebSocket server for real-time bidirectional communications with WebSocket clients.  
+
+<a name="API_ssend"></a> 
+*************************************************
+### .send(msg, callback)  
+
+Send response message to the client with results of the client asking for.  
+
+**Arguments:**  
+
+1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Message](#Response) format, and it must be serialized to a JSON string when transmitting.  
+2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
+
+**Returns:**  
+
+- (_None_)  
+
+**Example:**  
+
+```js
+var sendData = {
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 5,
+    id: null,
+    cmd: 'getAllDevIds',
+    status: 205,
+    data: {
+        ids: [ 1, 2, 3, 8, 12 ]
+    }
+};
+
+sendData = JSON.stringify(sendData);
+
+rpcServer.send({ clientId: 'client01', data: sendData }, function (err, bytes) {
+    if (err)
+        console.log(err);
+    else
+        console.log(bytes + ' bytes were sent');
+});
+```
+
+<a name="API_broadcast"></a>
+<br />  
+*************************************************
+### .broadcast(msg, callback)  
+
+Broadcast the indication message to all clients.  
+
+**Arguments:**  
+
+1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Message](#Indication) format, and it must be serialized to a JSON string when transmitting.  
+2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
+
+**Returns:**  
+
+- (_None_)  
+
+**Example:**  
+
+```js
+var broadcastData = {
+    __intf: 'IND',
+    subsys: 'net',
+    type: 'started',
+    id: null,
+    data: { netcore: 'freebird-netcore-ble' }
+};
+
+broadcastData = JSON.stringify(broadcastData);
+
+rpcServer.broadcast({ data: broadcastData }, function (err, bytes) {
+    if (err)
+        console.log(err);
+    else
+        console.log(bytes + ' bytes were sent');
+});
+```
+
+<a name="EVT_msg"></a>  
+<br />  
+*************************************************  
+### .on('message', function (msg) {})  
+
+The `'message'` event is triggered when the server receives a request from the client.   
+
+**Arguments of the listener**  
+
+1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the freebird determine which client sends the message, and `data` is the received message which is the serialized JSON string of [Request Data Object](#RequestData).  
+
+**Example:**  
+
+```js
+rpcServer.on('message', function (msg) {
+    console.log(msg.data);  // a JSON string
+
+    msg.data = JSON.parse(msg.data);    // parse to an object
+});
+```
+
