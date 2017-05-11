@@ -13,16 +13,16 @@
 
 **APIs & Events**
 
-* [.createClient()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_client)
-* [.createServer()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_server)
+* [createClient()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_client)
+* [createServer()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_server)
 * Client Class
-  - [.send()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_csend)
+  - [send()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_csend)
   - ['open'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_open) event
   - ['close'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_close) event
   - ['ind'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_ind) event
 * Server Class
-  - [.send()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_ssend)  
-  - [.broadcast()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_broadcast)  
+  - [send()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_ssend)  
+  - [broadcast()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_broadcast)  
   - ['message'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_msg) event
 
 **Messaging Interface**  
