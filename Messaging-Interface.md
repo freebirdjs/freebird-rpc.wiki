@@ -1,7 +1,5 @@
-<a name="Interfaces"></a>  
-<br />  
-*************************************************  
-## Messaging Interfaces  
+<br />
+
   
 In freebird, the web-Client and Server are communicating with each other through websocket along with a JSON message. 
 The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the interface.  
@@ -137,4 +135,9 @@ The `__intf` field in the message can be 'REQ', 'RSP' or 'IND' to denote the int
         }
     }
     ```
+  
+
+<br />
+  
+<br />
   
