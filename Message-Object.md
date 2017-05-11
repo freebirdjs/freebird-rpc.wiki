@@ -58,42 +58,44 @@ The response message is an object with keys `{ __intf, subsys, seq, id, cmd, sta
   
 The following table gives the details of each response for its `subsys`, `cmd`, and `data`.  
 
+#### subsys: net
 
-| Subsystem | Command Name   | Data Key:Type      | Data Description                                     | Response `data` Example                                |
-|-----------|----------------|--------------------|------------------------------------------------------|--------------------------------------------------------|
-| net       | getAllDevIds   | ids:Number[]       | Array of device identifiers                          | { ids: [ 1, 2, 3, 8, 12 ] }                            |
-| net       | getAllGadIds   | ids:Number[]       | Array of gadget identifiers                          | { ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ] }               |
-| net       | getDevs        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](#devInfoObj), ...  ] }             |
-| net       | getGads        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](#gadInfoObj) , ... ] }             |
-| net       | getNetcores    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](#ncInfoObj), ... ] }            |
-| net       | getBlacklist   | list:String[]      | Array of banned device permanent address             | { list: [ '0x00124b0001ce4b89', ... ] }                |
-| net       | permitJoin     | -                  | Response contains no data                            | {}                                                     |
-| net       | maintain       | -                  | Response contains no data                            | {}                                                     |
-| net       | reset          | -                  | Response contains no data                            | {}                                                     |
-| net       | enable         | -                  | Response contains no data                            | {}                                                     |
-| net       | disable        | -                  | Response contains no data                            | {}                                                     |
-| net       | ban            | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | unban          | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
-| dev       | enable         | enabled:Boolean    | To show if the device is enabled                     | { enabled: true }                                      |
-| dev       | disable        | enabled:Boolean    | To show if the device is enabled                     | { enabled: false }                                     |
-| dev       | read           | value:Depends      | The read value. Can be anything                      | { value: 3 }                                           |
-| dev       | write          | value:Depends      | The written value. Can be anything                   | { value: 'kitchen' }                                   |
-| dev       | identify       | -                  | Response contains no data                            | {}                                                     |
-| dev       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| dev       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
-| dev       | getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mywifi-dev', location: 'kitchen' } } |
-| dev       | setProps       | -                  | Response contains no data                            | {}                                                     |
-| gad       | enable         | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: true }                                      |
-| gad       | disable        | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: false }                                     |
-| gad       | read           | value:Depends      | The read value. Can be anything                      | { value: 371.42 }                                      |
-| gad       | write          | value:Depends      | The written value. Can be anything                   | { value: false }                                       |
-| gad       | exec           | result:Depends     | The data returned by the procedure. Can be anything  | { result: 'completed' }                                |
-| gad       | writeReportCfg | result: Boolean    | To show if the reporting configuration is written    | { result: true }                                       |
-| gad       | readReportCfg  | cfg:Object         | Report settings object                               | { cfg: [rptCfg](#reportCfg) }                          |
-| gad       | getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mysensor1' } }                       |
-| gad       | setProps       | -                  | Response contains no data                            | {}                                                     |
+
+| Command Name   | Data Key:Type      | Data Description                                     | Response `data` Example                                |
+|----------------|--------------------|------------------------------------------------------|--------------------------------------------------------|
+| getAllDevIds   | ids:Number[]       | Array of device identifiers                          | { ids: [ 1, 2, 3, 8, 12 ] }                            |
+| getAllGadIds   | ids:Number[]       | Array of gadget identifiers                          | { ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ] }               |
+| getDevs        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](#devInfoObj), ...  ] }             |
+| getGads        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](#gadInfoObj) , ... ] }             |
+| getNetcores    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](#ncInfoObj), ... ] }            |
+| getBlacklist   | list:String[]      | Array of banned device permanent address             | { list: [ '0x00124b0001ce4b89', ... ] }                |
+| permitJoin     | -                  | Response contains no data                            | {}                                                     |
+| maintain       | -                  | Response contains no data                            | {}                                                     |
+| reset          | -                  | Response contains no data                            | {}                                                     |
+| enable         | -                  | Response contains no data                            | {}                                                     |
+| disable        | -                  | Response contains no data                            | {}                                                     |
+| ban            | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| unban          | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
+| enable         | enabled:Boolean    | To show if the device is enabled                     | { enabled: true }                                      |
+| disable        | enabled:Boolean    | To show if the device is enabled                     | { enabled: false }                                     |
+| read           | value:Depends      | The read value. Can be anything                      | { value: 3 }                                           |
+| write          | value:Depends      | The written value. Can be anything                   | { value: 'kitchen' }                                   |
+| identify       | -                  | Response contains no data                            | {}                                                     |
+| remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
+| getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mywifi-dev', location: 'kitchen' } } |
+| setProps       | -                  | Response contains no data                            | {}                                                     |
+| enable         | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: true }                                      |
+| disable        | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: false }                                     |
+| read           | value:Depends      | The read value. Can be anything                      | { value: 371.42 }                                      |
+| write          | value:Depends      | The written value. Can be anything                   | { value: false }                                       |
+| exec           | result:Depends     | The data returned by the procedure. Can be anything  | { result: 'completed' }                                |
+| writeReportCfg | result: Boolean    | To show if the reporting configuration is written    | { result: true }                                       |
+| readReportCfg  | cfg:Object         | Report settings object                               | { cfg: [rptCfg](#reportCfg) }                          |
+| getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mysensor1' } }                       |
+| setProps       | -                  | Response contains no data                            | {}                                                     |
   
 
   
