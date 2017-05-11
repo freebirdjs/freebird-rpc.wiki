@@ -1,3 +1,5 @@
+<br />
+  
 <a name="Overview"></a>  
 ## 1. Overview  
 
@@ -28,7 +30,7 @@ The concept of _**net**_, _**dev**_, and _**gad**_ subsystems in freebird framew
 
 **freebird-rpc** exports its functionalities as an object that has two methods `createServer()` and `createClient()` on it.  
 
-* Create a RPC server  
+* Create a RPC server (to be used [at freebird side as a transportation](https://github.com/freebirdjs/freebird/wiki/Freebird-APIs#API_addTransport)) 
 
 ```js
 var fbRpc = require('freebird-rpc'),
@@ -40,7 +42,7 @@ httpServer.listen(3000);
 var rpcServer = fbRpc.createServer(httpServer);
 ```
 
-* Create a RPC client
+* Create a RPC client (e.g., webapps or mobile apps)
 
 ```js
 var fbRpc = require('freebird-rpc');
@@ -70,9 +72,8 @@ Create the websocket RPC server on top of a http server.
 
 ```js
 var http = require('http'),
-    fbRpc = require('freebird-rpc');
-
-var httpServer,
+    fbRpc = require('freebird-rpc'),
+    httpServer,
     rpcServer;
 
 httpServer = http.createServer().listen(3000);
@@ -106,7 +107,7 @@ var rpcClient = fbRpc.createClient('ws://192.168.1.108:3000');
 *************************************************
 ## Server Class  
 
-`fbRpc.createServer()` returns an instance of this class. The instance, which is denoted as `rpcServer` in this document, is essentially a WebSocket server for real-time bidirectional communications with WebSocket clients.  
+`fbRpc.createServer()` returns an instance of the Server class. The instance, which is denoted as `rpcServer` in this document, is essentially a WebSocket server for real-time bidirectional communications with WebSocket clients.  
 
 <a name="API_ssend"></a> 
 *************************************************
@@ -116,7 +117,7 @@ Send response message to the client with results of the client asking for.
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Message](#Response) definition, and it must be serialized to a JSON string when transmitting.  
+1. `msg` (_Object_): `msg` must at least have `clientId` and `data` fields, where `clientId` is used to identify the client you want to send the message to, and `data` is the message to transmit out. `data` must be an object shaped with [Response Message](#Response) format, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
@@ -132,8 +133,10 @@ var sendData = {
     seq: 5,
     id: null,
     cmd: 'getAllDevIds',
-    status: 0,
-    data: { ids: [ 1, 2, 3, 8, 12 ] }
+    status: 205,
+    data: {
+        ids: [ 1, 2, 3, 8, 12 ]
+    }
 };
 
 sendData = JSON.stringify(sendData);
@@ -155,7 +158,7 @@ Broadcast the indication message to all clients.
 
 **Arguments:**  
 
-1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Message](#Indication) definition, and it must be serialized to a JSON string when transmitting.  
+1. `msg` (_Object_): `msg` must has the `data` field. `data` is the message to transmit out which must be shaped with [Indication Message](#Indication) format, and it must be serialized to a JSON string when transmitting.  
 2. `callback` (_Function_): `function (err, bytes) { ... }`. Get called after message send off. The argument `bytes` tells how many bytes were sent.  
 
 **Returns:**  
@@ -192,13 +195,15 @@ The `'message'` event is triggered when the server receives a request from the c
 
 **Arguments of the listener**  
 
-1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the user determine which client sends the message, and `data` is the received message which will follow [Request Data Object](#RequestData) and be converted to a JSON string.  
+1. `msg` (_Object_): `msg` contains `clientId` and `data` properties. `clientId` is to help the freebird determine which client sends the message, and `data` is the received message which is the serialized JSON string of [Request Data Object](#RequestData).  
 
 **Example:**  
 
 ```js
 rpcServer.on('message', function (msg) {
-    console.log(msg.data.toString());
+    console.log(msg.data);  // a JSON string
+
+    msg.data = JSON.parse(msg.data);    // parse to an object
 });
 ```
 
@@ -208,7 +213,7 @@ rpcServer.on('message', function (msg) {
 
 ## Client Class  
 
-`fbRpc.createClient()` returns an instance of this class. The instance, which is denoted as `rpcClient` in this document, 
+`fbRpc.createClient()` returns an instance of the Client class. The instance, which is denoted as `rpcClient` in this document, 
  is essentially a WebSocket client for real-time bidirectional communications with WebSocket servers.
 
 <a name="API_csend"></a>    
@@ -220,11 +225,11 @@ Send the request message to the server for requesting something or asking the se
 **Arguments:**  
 
 1. `subSys` (_String_): Only 3 types are accepted. They are 'net', 'dev', and 'gad' to denote which subsystem is this message referring to.  
-2. `cmd` (_String_): Command identifier, which is simply the API name. It can be found in the Command Name field of the [Request Data Model](#RequestData).  
-3. `args` (_Object_): A value-object with command arguments. Please see section **Request Data Model** to learn more about the `args`.  
-4. `callback` (_Function_): `function (err, result) {}`. Get called when the server respond to this client with results of the client asking for.  
+2. `cmd` (_String_): Command identifier, which is simply the API name that can be found in the **_Command Name**_ column of the [Request Data Model](#RequestData), i.e. `'getAllDevIds'`, `'getDevs'`, `'permitJoin'`.  
+3. `args` (_Object_): A value-object as the argument for a command. The corresponding argument for each command is listed in the _**Arguments_** column of **Request Data Model**.  
+4. `callback` (_Function_): `function (err, result) {}`. Get called when the server respond to this client.  
     * `'err'` (_Error_): Error object.  
-    * `'result'` (_Object_): result is an object of `{ status, data }`, where `status` is a code defined by [RSP Status Code](#StatusCode) and `data` is a response object shaped with the [Response Data Model](#ResponseData) definition.  
+    * `'result'` (_Object_): result is an object of `{ status, data }`, where `status` is a code defined by [RSP Status Code](#StatusCode) and `data` is a response object shaped with the [Response Data Model](#ResponseData) format.  
 
 **Returns:**  
 
@@ -239,11 +244,11 @@ rpcClient.send('net', 'getAllDevIds', { ncName: 'freebird-netcore-ble' }, functi
     } else {
         console.log(result);
 
-        // result equal to 
+        // result is 
         // {
-        //     status: 0,
+        //     status: 205,
         //     data: {
-        //         ids: [1, 5, 8, 15, 27]
+        //         ids: [ 1, 5, 8, 15, 27 ]
         //     }
         // }
     }    
