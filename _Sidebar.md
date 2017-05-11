@@ -37,9 +37,9 @@
 
 **Appendix**  
 - Data Objects
-  - [ncInfo object](#ncInfoObj)  
-  - [devInfo object](#devInfoObj)  
-  - [gadInfo object](#gadInfoObj)  
-  - [rptCfg object](#reportCfg)  
+  - [ncInfo](#ncInfoObj)  
+  - [devInfo](#devInfoObj)  
+  - [gadInfo](#gadInfoObj)  
+  - [rptCfg](#reportCfg)  
 - [Gadget classId](#gadClasses)  
 - [Status Code](#StatusCode)  
