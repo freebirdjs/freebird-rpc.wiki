@@ -5,7 +5,7 @@
 
 This module is a transportation with WebSocket protocol, which is used by the RPC interface of freebird framework. It provides methods to create RPC client and RPC server for real-time remote communications between freebird and client apps.  
   
-  
+
 The RPC server should be registered to freebird framework to be able to transmit freebird messages to RPC client (e.g., the web browser). And the RPC client is for webapp to be able to communicate with freebird.  
 
 <br />
@@ -46,7 +46,7 @@ The concept of _**net**_, _**dev**_, and _**gad**_ subsystems in freebird framew
 <a name="Usage"></a>  
 ## 3. Usage  
 
-**freebird-rpc** exports its functionalities as an object that has two methods `createServer()` and `createClient()` on it.  
+**freebird-rpc** exports its functionalities with two methods `createServer()` and `createClient()` to create a RPC server and a client, respectively.  
 
 * Create a RPC server (to be used [at freebird side as a transportation](https://github.com/freebirdjs/freebird/wiki/Freebird-APIs#API_addTransport)) 
 
@@ -58,6 +58,12 @@ var httpServer = http.createServer();
 httpServer.listen(3000);
 
 var rpcServer = fbRpc.createServer(httpServer);
+
+// register to the freebird
+freebird.addTransport(rpcServer, function (err) {
+    if (err)
+        console.log(err);
+});
 ```
 
 * Create a RPC client (e.g., webapps or mobile apps)
@@ -66,6 +72,18 @@ var rpcServer = fbRpc.createServer(httpServer);
 var fbRpc = require('freebird-rpc');
 
 var rpcClient = fbRpc.createClient('ws://192.168.1.108:3000');
+
+rpcClient.on('open', function () {
+    // channel established
+});
+
+rpcClient.on('close', function () {
+    // channel closed
+});
+
+rpcClient.on('ind', function (msg) {
+    // indication sent from the freebird server
+});
 ```
 
 <br/>
