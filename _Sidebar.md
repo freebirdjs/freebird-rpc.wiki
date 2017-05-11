@@ -17,13 +17,13 @@
 * [.createServer()](#API_server)
 * Client Class
   - [.send()](#API_csend)
-  - Event: ['open'](#EVT_open)
-  - Event: ['close'](#EVT_close)
-  - Event: ['ind'](#EVT_ind)
+  - ['open'](#EVT_open) event
+  - ['close'](#EVT_close) event
+  - ['ind'](#EVT_ind) event
 * Server Class
   - [.send()](#API_ssend)  
   - [.broadcast()](#API_broadcast)  
-  - Event: [message](#EVT_msg)  
+  - ['message'](#EVT_msg) event
 
 
 **Messaging Interface**  
