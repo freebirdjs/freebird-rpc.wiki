@@ -32,9 +32,9 @@
   - [Ind Types](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface#IndTypes)
   
 **Message Object**  
-- [Request](#RequestData)  
-- [Response](#ResponseData)  
-- [Indication](#IndicationData)  
+- [Request](https://github.com/freebirdjs/freebird-rpc/wiki/Message-Object#RequestData)  
+- [Response](https://github.com/freebirdjs/freebird-rpc/wiki/Message-Object#ResponseData)  
+- [Indication](https://github.com/freebirdjs/freebird-rpc/wiki/Message-Object#IndicationData)  
 
 **Appendix**  
 - Data Objects
