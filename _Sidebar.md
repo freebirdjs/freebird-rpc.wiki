@@ -31,7 +31,7 @@
 * [Response](#Response)  
 * [Indication](#Indication)  
   
-**Message Data Model(#DataModel)**  
+**Message Object**  
 - [Request](#RequestData)  
 - [Response](#ResponseData)  
 - [Indication](#IndicationData)  
