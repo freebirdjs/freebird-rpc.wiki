@@ -1,8 +1,8 @@
 <br />
-  
+
 **freebird-rpc** exports its functionalities with two methods createServer() and createClient() to create a RPC server and a client, respectively. The **_Server class is used by the freebird framework_**, and the Client class is for app developers.  
-
-
+  
+  
 ### Client and Server Creation
 
 | API                                     | Description                                                                                    |
@@ -79,7 +79,6 @@ httpServer = http.createServer().listen(3000);
 rpcServer = fbRpc.createServer(httpServer);
 ```
 
-## Client Class
 
 <a name="Client"></a> 
 <br/>
@@ -194,8 +193,6 @@ rpcClient.on('ind', function (msg) {
 });
 ```  
 
-## Server Class
-
 <a name="Server"></a> 
 <br/>
 *************************************************
@@ -300,4 +297,7 @@ rpcServer.on('message', function (msg) {
     msg.data = JSON.parse(msg.data);    // parse to an object
 });
 ```
-
+  
+<br />
+  
+<br />
