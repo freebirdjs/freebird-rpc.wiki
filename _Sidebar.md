@@ -13,17 +13,17 @@
 
 **APIs & Events**
 
-* [.createClient()](#API_client)
-* [.createServer()](#API_server)
+* [.createClient()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_client)
+* [.createServer()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_server)
 * Client Class
-  - [.send()](#API_csend)
-  - ['open'](#EVT_open) event
-  - ['close'](#EVT_close) event
-  - ['ind'](#EVT_ind) event
+  - [.send()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_csend)
+  - ['open'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_open) event
+  - ['close'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_close) event
+  - ['ind'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_ind) event
 * Server Class
-  - [.send()](#API_ssend)  
-  - [.broadcast()](#API_broadcast)  
-  - ['message'](#EVT_msg) event
+  - [.send()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_ssend)  
+  - [.broadcast()](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#API_broadcast)  
+  - ['message'](https://github.com/freebirdjs/freebird-rpc/wiki/APIs-and-Events#EVT_msg) event
 
 **Messaging Interface**  
 * [Request](#Request)  
