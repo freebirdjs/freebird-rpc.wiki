@@ -82,13 +82,9 @@ This document presents the `args` and `data` formats within the REQ/RSP/IND mess
 *************************************************  
 ### Request Data Model  
   
-The request message is an object with keys `{ __intf, subsys, seq, id, cmd, args }`.  
-  
-The following table gives the details of each command API for its `subsys`, `cmd`, and `args`.  
-  
+
 | Subsystem | Command Name   | Arguments (args)         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 |-----------|----------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| net       | getAllDevIds   | { [ncName] }             |                                                                                                                                                                                                                                                                                                                                                                                          |
 | net       | getAllGadIds   | { [ncName] }             | Get identifiers of all gadgets on freebird Server. **ncName** is a string and is optional. If **ncName** is given, only identifiers of gadgets managed by that netcore will be returned from freebird.                                                                                                                                                                                                                                                                                                                                                                                         |
 | net       | getDevs        | { ids }                  | Get information of devices by their ids. **ids** is an array of numbers and each number is a device id, i.e., given `{ ids: [ 5, 6, 77 ] }`.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | net       | getGads        | { ids }                  | Get gadget information by gadget id. **ids** is an array of numbers and each number is a gadget id, i.e., given `{ ids: [ 23, 14, 132 ] }`.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -116,31 +112,321 @@ The following table gives the details of each command API for its `subsys`, `cmd
 | gad       | disable        | { id }                   | Disable the gadget.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | gad       | read           | { id, attrName }         | Read an attribute on a gadget. **id** is the id of which gadget you like to read from. **attrName** is the attribute you like to read. For example, given `{ id: 2316, attrName: 'sensorValue' }` to read the sensed value attribute from a temperature sensor (the sensor is a gadget with id = 2316).                                                                                                                                                                                                                                                                                      |
 | gad       | write          | { id, attrName, value }  | Write a value to an attribute on a gadget. **id** is the id of which gadget you like to write a value to. **attrName** is the attribute to be written. For example, given `{ id: 1314, attrName: 'onOff', value: 1 }` to turn on a light bulb (the light bulb is a gadget with id = 1314).                                                                                                                                                                                                                                                                                                   |
-| gad       | exec           | { id, attrName[, params] } | Invoke a remote procedure on a gadget. **id** is the id of which gadget you like to perform its particular procedure. **attrName** is the attribute name of an executable procedure. **params** is an array of parameters given in order to meet the procedure signature. The signature depends on how a developer declare his(/her) own procedure. For example, given `{ id: 9, attrName: 'blink', params: [ 10, 500 ] }` to blink a LED on a gadget 10 times with 500ms interval.                                                                                                        |
-| gad       | writeReportCfg | { id, attrName[, rptCfg](#reportCfg) }    | Set the condition for an attribute reporting from a gadget.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| gad       | readReportCfg  | { id, attrName }         | Get the report settings of an attribute on a gadget.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| gad       | getProps       | { id[, propNames] }      | Get gadget meta-properties. **propNames** is an array of strings and each string is a meta-property name, i.e., given `{ id: 8, propNames: [ 'description' ] }`. All props will be returned if **propNames** is not given.                                                                                                                                                                                                                                                                                                                                                                   |
-| gad       | setProps       | { id, props }            | Set gadget meta-properties. **props** is an object contains meta-properties to set, i.e., given `{ id: 12, props: { description: 'temperature sensor 3', installed: true } }`.                                                                                                                                                                                                                                                                                                                                                                                                               |
-  
-  
 
-<a name="CMD_getAllDevIds"></a>  
+<a name="ResponseData"></a>
+<br />  
+*************************************************  
+### Response Data Model  
+  
+| Subsystem | Command Name   | Data Key:Type      | Data Description                                     | Response `data` Example                                |
+|-----------|----------------|--------------------|------------------------------------------------------|--------------------------------------------------------|
+| net       | getAllGadIds   | ids:Number[]       | Array of gadget identifiers                          | { ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ] }               |
+| net       | getDevs        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](#devInfoObj), ...  ] }             |
+| net       | getGads        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](#gadInfoObj) , ... ] }             |
+| net       | getNetcores    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](#ncInfoObj), ... ] }            |
+| net       | getBlacklist   | list:String[]      | Array of banned device permanent address             | { list: [ '0x00124b0001ce4b89', ... ] }                |
+| net       | permitJoin     | -                  | Response contains no data                            | {}                                                     |
+| net       | maintain       | -                  | Response contains no data                            | {}                                                     |
+| net       | reset          | -                  | Response contains no data                            | {}                                                     |
+| net       | enable         | -                  | Response contains no data                            | {}                                                     |
+| net       | disable        | -                  | Response contains no data                            | {}                                                     |
+| net       | ban            | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| net       | unban          | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| net       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| net       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
+| dev       | enable         | enabled:Boolean    | To show if the device is enabled                     | { enabled: true }                                      |
+| dev       | disable        | enabled:Boolean    | To show if the device is enabled                     | { enabled: false }                                     |
+| dev       | read           | value:Depends      | The read value. Can be anything                      | { value: 3 }                                           |
+| dev       | write          | value:Depends      | The written value. Can be anything                   | { value: 'kitchen' }                                   |
+| dev       | identify       | -                  | Response contains no data                            | {}                                                     |
+| dev       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
+| dev       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
+| dev       | getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mywifi-dev', location: 'kitchen' } } |
+| dev       | setProps       | -                  | Response contains no data                            | {}                                                     |
+| gad       | enable         | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: true }                                      |
+| gad       | disable        | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: false }                                     |
+| gad       | read           | value:Depends      | The read value. Can be anything                      | { value: 371.42 }                                      |
+| gad       | write          | value:Depends      | The written value. Can be anything                   | { value: false }                                       |
+
+<a name="CMD_gad_exec"></a>  
 <br/>
 *************************************************
-### getAllDevIds  
+### gad:exec  
+
+Invoke a remote procedure on a gadget.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'exec', args: <Object> }`
+* args: `{ id: <Number>, attrName: <String>[, params: <Array>] }`  
+  - `id` is the gadget id.
+  - `attrName` is the attribute name.
+  - `params` is an array of parameters given in order to invoke the executable procedure. The signature depends on developers declaration. For example, given `{ id: 9, attrName: 'blink', params: [ 10, 500 ] }` to blink a LED on a gadget 10 times with a 500 ms interval.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'exec', status: <Status Code>, data: <Object> }`
+* data: `{ result: <Depends> }`
+  - `result`: The data returned by the procedure. Can be anything.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'exec',
+    args: {
+        id: 161,
+        attrName: 'blink',
+        params: [ 10, 500 ]
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'exec',
+    status: 200,
+    data: {
+        result: 'triggered'
+    }
+}
+```
+
+<a name="CMD_gad_readReportCfg"></a>  
+<br/>
+*************************************************
+### gad:readReportCfg  
+
+Get the report settings of an attribute on a gadget.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'readReportCfg', args: <Object> }`
+* args: `{ id: <Number>, attrName: <String> }`  
+  - `id` is the gadget id.
+  - `attrName` is the attribute name.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'readReportCfg', status: <Status Code>, data: <Object> }`
+* data: `{ cfg: <Object> }`
+  - `cfg`: Report settings object [rptCfg](#reportCfg) [TODO: ref]
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'readReportCfg',
+    args: {
+        id: 161,
+        attrName: 'sensorValue'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'readReportCfg',
+    status: 205,
+    data: {
+        cfg: {
+            // [TODO]
+        }
+    }
+}
+```
+
+<a name="CMD_gad_writeReportCfg"></a>  
+<br/>
+*************************************************
+### gad:writeReportCfg  
+
+Set the configuration for an attribute reporting of a gadget.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'writeReportCfg', args: <Object> }`
+* args: `{ id: <Number>, attrName: <String>[, rptCfg: <Object>] }`  [TODO: cfg? why use rptCfg?]
+  - `id` is the gadget id.
+  - `attrName` is the attribute name.
+  - `rptCfg` is the report settings. [TODO: ref]
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'writeReportCfg', status: <Status Code>, data: <Object> }`
+* data: `{ result: <Boolean> }`
+  - To show if the reporting configuration is written. `true` for success, otherwise `false`.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'writeReportCfg',
+    args: {
+        id: 161,
+        attrName: 'sensorValue',
+        rptCfg: {
+            // [TODO]
+        }
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'writeReportCfg',
+    status: 205,
+    data: {
+        result: true
+    }
+}
+```
+
+
+<a name="CMD_gad_getProps"></a>  
+<br/>
+*************************************************
+### gad:getProps  
+
+Get gadget meta-properties.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'getProps', args: <Object> }`
+* args: `{ id: <Number> [, propNames: <String[]> ] }`  
+  - `id` is the gadget id.
+  - `propNames` is an array of strings and each string is a meta-property name. All props will be returned if `propNames` is not given.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'getProps', status: <Status Code>, data: <Object> }`
+* data: `{ props: <Object> }`
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'getProps',
+    args: {
+        id: 161,
+        propNames: [ 'name', 'description' ]
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'getProps',
+    status: 205,
+    data: {
+        props: {
+            name: 'mysensor1',
+            description: 'temperature sensor 1'
+        }
+    }
+}
+```
+
+
+<a name="CMD_gad_setProps"></a>  
+<br/>
+*************************************************
+### gad:setProps  
+
+ Set gadget meta-properties.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'setProps', args: <Object> }`
+* args: `{ id: <Number>, props: <Object> }`  
+  - `id` is the gadget id.
+  - `props` is an object contains meta-properties to set.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'setProps', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'setProps',
+    args: {
+        id: 161,
+        props: { description: 'temperature sensor 3', installed: true }
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'setProps',
+    status: 200,
+    data: {}
+}
+```
+
+-----------------------------------------------
+
+<a name="CMD_net_getAllDevIds"></a>  
+<br/>
+*************************************************
+### net:getAllDevIds  
 
 Get identifiers of all devices managed by the freebird server.
 
 **Request Message:**
 
 * msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllDevIds', args: <Object> }`
-* args (_Object_): `{ [ncName] }`  
+* args: `{ [ncName: <String>] }`  
   - `ncName` is a string and is optional. If `ncName` is given, return identifiers of devices managed by that netcore; otherwise, return all.
 
 **Response Message:**
 
-* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllDevIds', status: <Status Code>, data: <Number> }`
-* data (_Object_): `{ ids: <Number[]> }` or `{}`
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllDevIds', status: <Status Code>, data: <Object> }`
+* data: `{ ids: <Number[]> }` or `{}`
   - Array of device identifiers
 
 **Example:**  
@@ -175,55 +461,6 @@ Get identifiers of all devices managed by the freebird server.
 
 
 
-
-<a name="ResponseData"></a>
-<br />  
-*************************************************  
-### Response Data Model  
-  
-The response message is an object with keys `{ __intf, subsys, seq, id, cmd, status, data }`, where `status` field shows if the request is successful, `data` field contains the respond data according to the request, and `data` will always be an object which will be empty if the request is unsuccessful.  
-  
-The following table gives the details of each response for its `subsys`, `cmd`, and `data`.  
-
-#### subsys: net
-
-
-| Subsystem | Command Name   | Data Key:Type      | Data Description                                     | Response `data` Example                                |
-|-----------|----------------|--------------------|------------------------------------------------------|--------------------------------------------------------|
-| net       | getAllDevIds   | ids:Number[]       |                           | { ids: [ 1, 2, 3, 8, 12 ] }                            |
-| net       | getAllGadIds   | ids:Number[]       | Array of gadget identifiers                          | { ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ] }               |
-| net       | getDevs        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](#devInfoObj), ...  ] }             |
-| net       | getGads        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](#gadInfoObj) , ... ] }             |
-| net       | getNetcores    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](#ncInfoObj), ... ] }            |
-| net       | getBlacklist   | list:String[]      | Array of banned device permanent address             | { list: [ '0x00124b0001ce4b89', ... ] }                |
-| net       | permitJoin     | -                  | Response contains no data                            | {}                                                     |
-| net       | maintain       | -                  | Response contains no data                            | {}                                                     |
-| net       | reset          | -                  | Response contains no data                            | {}                                                     |
-| net       | enable         | -                  | Response contains no data                            | {}                                                     |
-| net       | disable        | -                  | Response contains no data                            | {}                                                     |
-| net       | ban            | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | unban          | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
-| dev       | enable         | enabled:Boolean    | To show if the device is enabled                     | { enabled: true }                                      |
-| dev       | disable        | enabled:Boolean    | To show if the device is enabled                     | { enabled: false }                                     |
-| dev       | read           | value:Depends      | The read value. Can be anything                      | { value: 3 }                                           |
-| dev       | write          | value:Depends      | The written value. Can be anything                   | { value: 'kitchen' }                                   |
-| dev       | identify       | -                  | Response contains no data                            | {}                                                     |
-| dev       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| dev       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
-| dev       | getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mywifi-dev', location: 'kitchen' } } |
-| dev       | setProps       | -                  | Response contains no data                            | {}                                                     |
-| gad       | enable         | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: true }                                      |
-| gad       | disable        | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: false }                                     |
-| gad       | read           | value:Depends      | The read value. Can be anything                      | { value: 371.42 }                                      |
-| gad       | write          | value:Depends      | The written value. Can be anything                   | { value: false }                                       |
-| gad       | exec           | result:Depends     | The data returned by the procedure. Can be anything  | { result: 'completed' }                                |
-| gad       | writeReportCfg | result: Boolean    | To show if the reporting configuration is written    | { result: true }                                       |
-| gad       | readReportCfg  | cfg:Object         | Report settings object                               | { cfg: [rptCfg](#reportCfg) }                          |
-| gad       | getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mysensor1' } }                       |
-| gad       | setProps       | -                  | Response contains no data                            | {}                                                     |
-  
 
   
 <a name="IndicationData"></a>
