@@ -106,12 +106,6 @@ This document presents the `args` and `data` formats within the REQ/RSP/IND mess
 | dev       | identify       | { id }                   | Identify a device in the network. **id** is the id of which device to be identified.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | dev       | remove         | { id }                   | Remove a device from the network. **id** is the id of which device to remove.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | dev       | ping           | { id }                   | Ping a device in the network. **id** is the id of which device you like to ping.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| dev       | getProps       | { id[, propNames] }      | Get device meta-properties. **propNames** is an array of strings and each string is a meta-property name, i.e., given `{ id: 3, propNames: [ 'location', 'description' ] }`. All props will be returned if **propNames** is not given.                                                                                                                                                                                                                                                                                                                                                       |
-| dev       | setProps       | { id, props }            | Set device meta-properties. **props** is an object contains meta-properties to set, i.e., given `{ id: 60, props: { location: 'bedroom', description: 'for my baby' } }`.                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| gad       | enable         | { id }                   | Enable the gadget to activate its function and messages transportation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| gad       | disable        | { id }                   | Disable the gadget.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| gad       | read           | { id, attrName }         | Read an attribute on a gadget. **id** is the id of which gadget you like to read from. **attrName** is the attribute you like to read. For example, given `{ id: 2316, attrName: 'sensorValue' }` to read the sensed value attribute from a temperature sensor (the sensor is a gadget with id = 2316).                                                                                                                                                                                                                                                                                      |
-| gad       | write          | { id, attrName, value }  | Write a value to an attribute on a gadget. **id** is the id of which gadget you like to write a value to. **attrName** is the attribute to be written. For example, given `{ id: 1314, attrName: 'onOff', value: 1 }` to turn on a light bulb (the light bulb is a gadget with id = 1314).                                                                                                                                                                                                                                                                                                   |
 
 <a name="ResponseData"></a>
 <br />  
@@ -141,12 +135,310 @@ This document presents the `args` and `data` formats within the REQ/RSP/IND mess
 | dev       | identify       | -                  | Response contains no data                            | {}                                                     |
 | dev       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
 | dev       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
-| dev       | getProps       | props:Depends      | Meta-properties got. The props got is an object.     | { props: { name: 'mywifi-dev', location: 'kitchen' } } |
-| dev       | setProps       | -                  | Response contains no data                            | {}                                                     |
-| gad       | enable         | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: true }                                      |
-| gad       | disable        | enabled:Boolean    | To show if the gadget is enabled                     | { enabled: false }                                     |
-| gad       | read           | value:Depends      | The read value. Can be anything                      | { value: 371.42 }                                      |
-| gad       | write          | value:Depends      | The written value. Can be anything                   | { value: false }                                       |
+
+
+<a name="CMD_dev_getProps"></a>  
+<br/>
+*************************************************
+### dev:getProps  
+
+Get device meta-properties. , given `{ id: 3, propNames: [ 'location', 'description' ] }`. All props will be returned if **propNames** is not given.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'getProps', args: <Object> }`
+* args: `{ id: <Number>[, propNames: <String[]> }`  
+  - `id` is the devices id.
+  - `propNames` is an array of strings and each string is a meta-property name.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'getProps', status: <Status Code>, data: <Object> }`
+* data: `{ props: <Depends> }`
+  - Response contains no data
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'getProps',
+    args: {
+        id: 18,
+        propNames: [ 'location', 'description' ]
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'getProps',
+    status: 200,
+    data: {
+        props: {
+            location: 'kitchen',
+            description: 'humidity sensor in the cabinet'
+        }
+    }
+}
+```
+
+<a name="CMD_dev_setProps"></a>  
+<br/>
+*************************************************
+### dev:setProps  
+
+Set device meta-properties.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'setProps', args: <Object> }`
+* args: `{ id: <Number>, props: <Object> }`  
+  - `id` is the devices id.
+  - `props` is an object contains meta-properties to set.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'setProps', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'setProps',
+    args: {
+        id: 18,
+        props: {
+            location: 'bedroom',
+            description: 'for my baby'
+        }
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'setProps',
+    status: 200,
+    data: {}
+}
+```
+
+<a name="CMD_gad_enable"></a>  
+<br/>
+*************************************************
+### gad:enable  
+
+Enable the gadget to activate its function and messages transportation.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'enable', args: <Object> }`
+* args: `{ id: <Number> }`  
+  - `id` is the gadget id.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'enable', status: <Status Code>, data: <Object> }`
+* data: `{ enabled: <Boolean> }`
+  - `enabled`: To show if the gadget is enabled.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'enable',
+    args: {
+        id: 161
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'enable',
+    status: 200,
+    data: {
+        enabled: true
+    }
+}
+```
+
+<a name="CMD_gad_disable"></a>  
+<br/>
+*************************************************
+### gad:disable  
+
+Disable the gadget.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'disable', args: <Object> }`
+* args: `{ id: <Number> }`  
+  - `id` is the gadget id.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'disable', status: <Status Code>, data: <Object> }`
+* data: `{ enabled: <Boolean> }`
+  - `enabled`: To show if the gadget is enabled.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'disable',
+    args: {
+        id: 161
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'disable',
+    status: 200,
+    data: {
+        enabled: false
+    }
+}
+```
+
+<a name="CMD_gad_read"></a>  
+<br/>
+*************************************************
+### gad:read  
+
+Read an attribute on a gadget.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'read', args: <Object> }`
+* args: `{ id: <Number>, attrName: <String> }`  
+  - `id` is the gadget id.
+  - `attrName` is the attribute name.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'read', status: <Status Code>, data: <Object> }`
+* data: `{ value: <Depends> }`
+  - `value`: The value read.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'read',
+    args: {
+        id: 161,
+        attrName: 'sensorValue'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'read',
+    status: 200,
+    data: {
+        value: 26.5
+    }
+}
+```
+
+<a name="CMD_gad_write"></a>  
+<br/>
+*************************************************
+### gad:write  
+
+Write a value to an attribute on a gadget.  
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'write', args: <Object> }`
+* args: `{ id: <Number>, attrName: <String>, value: <Depends> }`  
+  - `id` is the gadget id.
+  - `attrName` is the attribute name.
+  - `value` is the value to write to.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'gad', seq: <Number>, id: <Number>, cmd: 'write', status: <Status Code>, data: <Object> }`
+* data: `{ value: <Depends> }`
+  - `value`: The value written.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'write',
+    args: {
+        id: 161,
+        attrName: 'onOff',
+        value: 1
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'gad',
+    seq: 22,
+    id: 161,
+    cmd: 'write',
+    status: 200,
+    data: {
+        value: 1
+    }
+}
+```
+
 
 <a name="CMD_gad_exec"></a>  
 <br/>
