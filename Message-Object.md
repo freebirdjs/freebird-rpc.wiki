@@ -99,13 +99,6 @@ This document presents the `args` and `data` formats within the REQ/RSP/IND mess
 | net       | unban          | { ncName, permAddr }     | Unban a device. **ncName** is the netcore that manages the banned device. **permAddr** is the permanent address of the banned device. For example, given `{ ncName: 'zigbee-core', permAddr: '0x00124b0001ce4b89' }` to unban a zigbee device with an IEEE address of 0x00124b0001ce4b89.                                                                                                                                                                                                                                                                                                    |
 | net       | remove         | { ncName, permAddr }     | Remove a device from the network. **ncName** is the netcore that manages the device. **permAddr** is the permanent address of the device to be removed.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | net       | ping           | { ncName, permAddr }     | Ping a device in the network. **ncName** is the netcore that manages the device. **permAddr** is the permanent address of the device you like to ping.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| dev       | enable         | { id }                   | Enable the device to activate its function and messages transportation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| dev       | disable        | { id }                   | Disable the device.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| dev       | read           | { id, attrName }         | Read an attribute on a device. **id** is the id of which device you like to read from. **attrName** is the attribute you like to read. For example, given `{ id: 20, attrName: 'location' }` to read the location attribute from the device with id = 20.                                                                                                                                                                                                                                                                                                                                    |
-| dev       | write          | { id, attrName, value }  | Write a value to an attribute on a device. **id** is the id of which device you like to write a value to. **attrName** is the attribute to be written. For example, given `{ id: 20, attrName: 'location', value: 'kitchen' }` to set the device location attribute to 'kitchen'.                                                                                                                                                                                                                                                                                                            |
-| dev       | identify       | { id }                   | Identify a device in the network. **id** is the id of which device to be identified.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| dev       | remove         | { id }                   | Remove a device from the network. **id** is the id of which device to remove.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| dev       | ping           | { id }                   | Ping a device in the network. **id** is the id of which device you like to ping.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 <a name="ResponseData"></a>
 <br />  
@@ -128,28 +121,360 @@ This document presents the `args` and `data` formats within the REQ/RSP/IND mess
 | net       | unban          | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
 | net       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
 | net       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
-| dev       | enable         | enabled:Boolean    | To show if the device is enabled                     | { enabled: true }                                      |
-| dev       | disable        | enabled:Boolean    | To show if the device is enabled                     | { enabled: false }                                     |
-| dev       | read           | value:Depends      | The read value. Can be anything                      | { value: 3 }                                           |
-| dev       | write          | value:Depends      | The written value. Can be anything                   | { value: 'kitchen' }                                   |
-| dev       | identify       | -                  | Response contains no data                            | {}                                                     |
-| dev       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| dev       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
 
+<a name="CMD_dev_enable"></a>  
+<br/>
+*************************************************
+### dev:enable  
+
+Enable the device to activate its function and messages transportation.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'enable', args: <Object> }`
+* args: `{ id: <Number> }`  
+  - `id` is the devices id.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'enable', status: <Status Code>, data: <Object> }`
+* data: `{ enabled: <Boolean> }`
+  - `enabled` is the value to show if the device is enabled.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'enable',
+    args: {
+        id: 18
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'enable',
+    status: 200,
+    data: {
+        enabled: true
+    }
+}
+```
+
+<a name="CMD_dev_disable"></a>  
+<br/>
+*************************************************
+### dev:disable  
+
+Disable the device.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'disable', args: <Object> }`
+* args: `{ id: <Number> }`  
+  - `id` is the devices id.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'disable', status: <Status Code>, data: <Object> }`
+* data: `{ enabled: <Boolean> }`
+  - `enabled` is the value to show if the device is enabled.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'disable',
+    args: {
+        id: 18
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'disable',
+    status: 200,
+    data: {
+        enabled: false
+    }
+}
+```
+
+<a name="CMD_dev_read"></a>  
+<br/>
+*************************************************
+### dev:read  
+
+Read an attribute on a device.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'read', args: <Object> }`
+* args: `{ id: <Number>, attrName: <String> }`  
+  - `id` is the devices id.
+  - `attrName` is the attribute to read from.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'read', status: <Status Code>, data: <Object> }`
+* data: `{ value: <Depends> }`
+  - The written value. 
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'read',
+    args: {
+        id: 18,
+        attrName: 'location'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'read',
+    status: 205,
+    data: {
+        value: 'bedroom'
+    }
+}
+```
+
+<a name="CMD_dev_write"></a>  
+<br/>
+*************************************************
+### dev:write  
+
+Write a value to an attribute on a device.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'write', args: <Object> }`
+* args: `{ id: <Number>, attrName: <String>, value: <Depends> }`  
+  - `id` is the devices id.
+  - `attrName` is the attribute to write to.
+  - `value` is the value to be written.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'write', status: <Status Code>, data: <Object> }`
+* data: `{ value: <Depends> }`
+  - The written value. 
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'write',
+    args: {
+        id: 18,
+        attrName: 'location',
+        value: 'kitchen'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'write',
+    status: 200,
+    data: {
+        value: 'kitchen'
+    }
+}
+```
+
+<a name="CMD_dev_identify"></a>  
+<br/>
+*************************************************
+### dev:identify  
+
+Identify a device in the network.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'identify', args: <Object> }`
+* args: `{ id: <Number> }`  
+  - `id` is the devices id.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'identify', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'identify',
+    args: {
+        id: 18
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'identify',
+    status: 200,
+    data: {}
+}
+```
+
+<a name="CMD_dev_remove"></a>  
+<br/>
+*************************************************
+### dev:remove  
+
+Remove a device from the network.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'remove', args: <Object> }`
+* args: `{ id: <Number> }`  
+  - `id` is the devices id.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'remove', status: <Status Code>, data: <Object> }`
+* data: `{ permAddr: <String> }`
+  - `permAddr` is the deevice permanent address.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'remove',
+    args: {
+        id: 18
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'remove',
+    status: 200,
+    data: {
+        permAddr: '0x00124b0001ce4b89'
+    }
+}
+```
+
+<a name="CMD_dev_ping"></a>  
+<br/>
+*************************************************
+### dev:ping  
+
+Ping a device in the network.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'ping', args: <Object> }`
+* args: `{ id: <Number> }`  
+  - `id` is the devices id.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'ping', status: <Status Code>, data: <Object> }`
+* data: `{ time: <Number> }`
+  - `time` is the round-trip time in ms.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'ping',
+    args: {
+        id: 18
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'dev',
+    seq: 22,
+    id: 18,
+    cmd: 'ping',
+    status: 200,
+    data: {
+        time: 12
+    }
+}
+```
 
 <a name="CMD_dev_getProps"></a>  
 <br/>
 *************************************************
 ### dev:getProps  
 
-Get device meta-properties. , given `{ id: 3, propNames: [ 'location', 'description' ] }`. All props will be returned if **propNames** is not given.
+Get device meta-properties. 
 
 **Request Message:**
 
 * msg: `{ __intf: 'REQ', subsys: 'dev', seq: <Number>, id: <Number>, cmd: 'getProps', args: <Object> }`
 * args: `{ id: <Number>[, propNames: <String[]> }`  
   - `id` is the devices id.
-  - `propNames` is an array of strings and each string is a meta-property name.
+  - `propNames` is an array of strings and each string is a meta-property name. All props will be returned if `propNames` is not given.
 
 **Response Message:**
 
