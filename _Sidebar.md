@@ -31,10 +31,16 @@
 * [Indication](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface#Indication)  
   - [Ind Types](https://github.com/freebirdjs/freebird-rpc/wiki/Messaging-Interface#IndTypes)
   
-**Message Object**  
-- [Request](https://github.com/freebirdjs/freebird-rpc/wiki/Message-Object#RequestData)  
-- [Response](https://github.com/freebirdjs/freebird-rpc/wiki/Message-Object#ResponseData)  
-- [Indication](https://github.com/freebirdjs/freebird-rpc/wiki/Message-Object#IndicationData)  
+**REQ/RSP Message Model**  
+- [net subsys commands]()
+- [dev subsys commands]()  
+- [gad subsys commands]()  
+
+**IND Message Model**  
+- [net subsys indications]()
+- [dev subsys indications]()  
+- [gad subsys indications]()  
+
 
 **Appendix**  
 - Data Objects
