@@ -1,8 +1,6 @@
 <br />  
 
   
-This document presents the `args` and `data` formats within the REQ/RSP/IND messages.  
-  
 <a name="CommandTable"></a>
 <br />  
 *************************************************  
