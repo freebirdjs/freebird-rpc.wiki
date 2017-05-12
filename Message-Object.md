@@ -77,50 +77,832 @@ This document presents the `args` and `data` formats within the REQ/RSP/IND mess
 | gad     | attrsReport        |  A report message of certain attribute(s) on a gadget.                                                  |
 
 
-<a name="RequestData"></a>
-<br />  
-*************************************************  
-### Request Data Model  
-  
+<a name="CMD_net_getAllDevIds"></a>  
+<br/>
+*************************************************
+### net:getAllDevIds  
 
-| Subsystem | Command Name   | Arguments (args)         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|-----------|----------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| net       | getAllGadIds   | { [ncName] }             | Get identifiers of all gadgets on freebird Server. **ncName** is a string and is optional. If **ncName** is given, only identifiers of gadgets managed by that netcore will be returned from freebird.                                                                                                                                                                                                                                                                                                                                                                                         |
-| net       | getDevs        | { ids }                  | Get information of devices by their ids. **ids** is an array of numbers and each number is a device id, i.e., given `{ ids: [ 5, 6, 77 ] }`.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| net       | getGads        | { ids }                  | Get gadget information by gadget id. **ids** is an array of numbers and each number is a gadget id, i.e., given `{ ids: [ 23, 14, 132 ] }`.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| net       | getNetcores    | { [ncNames] }            | Get netcore information by netcore names. **ncNames** is an array of strings and each string is a netcore name, i.e., given `{ ncNames: [ 'ble-core', 'zigbee-core' ] }`. Given with an empty object `{}` to get all netcore infos at once.                                                                                                                                                                                                                                                                                                                                                  |
-| net       | getBlacklist   | { ncName }               | Get blacklist of the banned devices. **ncName** is the netcore name of which you like to get the blacklist from. **ncName** should be a string. i.e., given `{ ncName: 'ble-core' }`                                                                                                                                                                                                                                                                                                                                                                                                         |
-| net       | permitJoin     | { [ncName,] duration }   | Allow or disallow devices to join the network. **ncName** is the name of which netcore you like to allow for device joining and **ncName** should be a string if given. All netcores will allow for device joining if **ncName** is not given. **duration** is the time in seconds which should be a number. Set duration to 0 will immediately close the admission. For example, given `{ ncName: 'zigbee-core', duration: 60 }` will allow zigbee devices to join the zigbee network for 60 seconds.                                                                                       |
-| net       | maintain       | { [ncName] }             | Maintain the network. **ncName** is the name of which netcore you like to maintain. **ncName** should be a string if given. All netcores will enter maintaining mode if **ncName** is not given. When a netcore starts to maintain its own network, all devices managed by it will be refreshed. For example, given `{ ncName: 'ble-core' }` to let the BLE netcore do its maintenance.                                                                                                                                                                                                      |
-| net       | reset          | { [ncName,] mode }       | Reset the network. **ncName** is the name of which netcore you like to reset. **ncName** should be a string if given. It will reset all netcores if **ncName** is not given. Reset a network will remove all devices managed by that netcore. Given **mode** with 1 for a HARD reset while with 0 for a SOFT reset. Once reset, the banned devices in the netcore blacklist will also be removed.                                                                                                                                                                                            |
-| net       | enable         | { [ncName] }             | Enable the network. **ncName** is the name of which netcore you like to enable. It will enable all netcores if **ncName** is not given. (All netcores are enabled by default.)                                                                                                                                                                                                                                                                                                                                                                                                               |
-| net       | disable        | { [ncName] }             | Disable the network. **ncName** is the name of which netcore you like to disable.It will disable all netcores if **ncName** is not given. If netcore is disabled, no messages can be send out and received from remote devices. That is, messages will be ignored and you will not get any message from the netcore on freebird.                                                                                                                                                                                                                                                      |
-| net       | ban            | { ncName, permAddr }     | Ban a device from the network. Once a device has been banned, freebird will always reject its joining request. If a device is already in the network, freebird will first remove it from the network. **ncName** is the netcore that manages the device you'd like to ban. **permAddr** is the permanent address of  the banned device. For example, given `{ ncName: 'zigbee-core', permAddr: '0x00124b0001ce4b89' }` to ban a zigbee device with an IEEE address of 0x00124b0001ce4b89. The permanent address depends on protocol, such as IEEE address for zigbee devices, BD address for BLE devices, and MAC address for IP-based devices. |
-| net       | unban          | { ncName, permAddr }     | Unban a device. **ncName** is the netcore that manages the banned device. **permAddr** is the permanent address of the banned device. For example, given `{ ncName: 'zigbee-core', permAddr: '0x00124b0001ce4b89' }` to unban a zigbee device with an IEEE address of 0x00124b0001ce4b89.                                                                                                                                                                                                                                                                                                    |
-| net       | remove         | { ncName, permAddr }     | Remove a device from the network. **ncName** is the netcore that manages the device. **permAddr** is the permanent address of the device to be removed.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| net       | ping           | { ncName, permAddr }     | Ping a device in the network. **ncName** is the netcore that manages the device. **permAddr** is the permanent address of the device you like to ping.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+Get identifiers of all devices managed by the freebird server.
 
-<a name="ResponseData"></a>
-<br />  
-*************************************************  
-### Response Data Model  
-  
-| Subsystem | Command Name   | Data Key:Type      | Data Description                                     | Response `data` Example                                |
-|-----------|----------------|--------------------|------------------------------------------------------|--------------------------------------------------------|
-| net       | getAllGadIds   | ids:Number[]       | Array of gadget identifiers                          | { ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ] }               |
-| net       | getDevs        | devs:devInfo[]     | Array of device information objects                  | { devs: [ [devInfo](#devInfoObj), ...  ] }             |
-| net       | getGads        | gads:gadInfo[]     | Array of gadget information objects                  | { gads: [ [gadInfo](#gadInfoObj) , ... ] }             |
-| net       | getNetcores    | netcores:ncInfo[]  | Array of netcore information objects                 | { netcores: [ [ncInfo](#ncInfoObj), ... ] }            |
-| net       | getBlacklist   | list:String[]      | Array of banned device permanent address             | { list: [ '0x00124b0001ce4b89', ... ] }                |
-| net       | permitJoin     | -                  | Response contains no data                            | {}                                                     |
-| net       | maintain       | -                  | Response contains no data                            | {}                                                     |
-| net       | reset          | -                  | Response contains no data                            | {}                                                     |
-| net       | enable         | -                  | Response contains no data                            | {}                                                     |
-| net       | disable        | -                  | Response contains no data                            | {}                                                     |
-| net       | ban            | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | unban          | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | remove         | permAddr:String    | Device permanent address                             | { permAddr: '0x00124b0001ce4b89' }                     |
-| net       | ping           | time:Number        | Round-trip time in ms                                | { time: 12 }                                           |
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllDevIds', args: <Object> }`
+* args: `{ [ncName: <String>] }`  
+  - `ncName` is a string and is optional. If `ncName` is given, return identifiers of devices managed by that netcore; otherwise, return all.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllDevIds', status: <Status Code>, data: <Object> }`
+* data: `{ ids: <Number[]> }` or `{}`
+  - Array of device identifiers
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 82,
+    id: 0,
+    cmd: 'getAllDevIds',
+    args: {
+        ncName: 'mqtt-core'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 82,
+    id: 0,
+    cmd: 'getAllDevIds',
+    status: 205 ,
+    data: {
+        ids: [ 1, 2, 3, 8, 12 ]
+    }
+}
+```
+
+<a name="CMD_net_getAllGadIds"></a>  
+<br/>
+*************************************************
+### net:getAllGadIds  
+
+ Get identifiers of all gadgets on freebird Server. 
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllGadIds', args: <Object> }`
+* args: `{ [ncName: <String>] }`  
+  - `ncName` is the name of which netcore you like to get gadgets under it management. If `ncName` is not given, all gadgets on the freebird will be returned.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllGadIds', status: <Status Code>, data: <Object> }`
+* data: `{ ids: <Number[]> }`
+  - `ids` is an array of gadget identifiers.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getAllGadIds',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getAllGadIds',
+    status: 205,
+    data: {
+        ids: [ 2, 3, 5, 11, 12, 13, 14, 15 ]
+    }
+}
+```
+
+<a name="CMD_net_getDevs"></a>  
+<br/>
+*************************************************
+### net:getDevs  
+
+Get information of devices by their ids.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getDevs', args: <Object> }`
+* args: `{ ids: <Number[]> }`  
+  - `ids` is an array of numbers and each number is a device id, i.e., given `{ ids: [ 56, 77 ] }`.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getDevs', status: <Status Code>, data: <Object> }`
+* data: `{ devs: <devInfo[]> }`
+  - `devs` is an array of device information objects ([devInfo]()).
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getDevs',
+    args: {
+        ids: [ 56, 77 ]
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getDevs',
+    status: 205,
+    data: {
+        devs: [
+            {
+                id: 56,
+                netcore: 'freebird-netcore-mqtt',
+                gads: [ 116, 117 ],
+                net: {
+                    enabled: true,
+                    joinTime: 1458008208,
+                    timestamp: 1458008617,
+                    role: 'client',
+                    parent: '0',
+                    status: 'online'
+                    address: {
+                        permanent: '00:0c:29:ff:ed:7c',
+                        dynamic: '192.168.1.73'
+                    },
+                    traffic: {
+                        in: { hits: 6, bytes: 72 },
+                        out: { hits: 12, bytes: 96 }
+                    }
+                },
+                props: {
+                    name: 'sample_device',
+                    description: 'This is a device example',
+                    location: 'balcony'
+                },
+                attrs: {
+                    manufacturer: 'freebird',
+                    model: 'lwmqn-7688-duo',
+                    serial: 'lwmqn-2016-03-15-01',
+                    version: {
+                        hw: 'v1.2.0',
+                        sw: 'v0.8.4',
+                        fw: 'v2.0.0'
+                    },
+                    power: {
+                        type: 'line',
+                        voltage: '5V'
+                    }
+                }
+            },
+            {
+                id: 77,
+                netcore: 'freebird-netcore-ble',
+                gads: [ 168, 169, 170 ],
+                // ... ignore
+            }
+        ]
+    }
+}
+```
+
+<a name="CMD_net_getGads"></a>  
+<br/>
+*************************************************
+### net:getGads  
+
+Get gadget information by gadget ids.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getGads', args: <Object> }`
+* args: `{ ids: <Number[]> }`  
+  - `ids` is an array of numbers and each number is a gadget id, i.e., given `{ ids: [ 23, 14, 132 ] }`.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getGads', status: <Status Code>, data: <Object> }`
+* data: `{ gads: <gadInfo[]> }`
+  - `gads` is an array of gadget information objects ([gadInfo]()).
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getGads',
+    args: {
+        ids: [ 23, 14 ]
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getGads',
+    status: 205,
+    data: {
+        gads: [
+            {
+                id: 23,
+                netcore: 'freebird-netcore-zigbee',
+                dev: {
+                    id: 26,
+                    permAddr: '0x00124b0001ce4b89'
+                },
+                panel: {
+                    enabled: true,
+                    profile: 'home_automation',
+                    classId: 'lightCtrl'
+                },
+                props: {
+                    name: 'sampleLight',
+                    description: 'This is a simple light controller'
+                },
+                attrs: {
+                    onOff: 1,
+                    dimmer: 80
+                }
+            },
+            {
+                id: 14,
+                netcore: 'freebird-netcore-ble',
+                dev: {
+                    id: 6,
+                    permAddr: '0xecbb14ffcd1cc117a'
+                },
+                panel: {
+                    enabled: true,
+                    profile: 'home_automation',
+                    classId: 'temperature'
+                },
+                props: {
+                    name: 'temp_sensor_01',
+                    description: 'This is a temperature sensor'
+                },
+                attrs: {
+                    sensorValue: 26.2,
+                    unit: 'cel'
+                }
+            }
+        ]
+    }
+}
+```
+
+<a name="CMD_net_getNetcores"></a>  
+<br/>
+*************************************************
+### net:getNetcores  
+
+Get netcore information by netcore names. **ncNames** . Given with an empty object `{}` to get all netcore infos at once. 
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getNetcores', args: <Object> }`
+* args: `{ [ncNames: <String[]>] }`  
+  - `ncNames` is an array of strings and each string is a netcore name, e.g., `ncNames: [ 'freebird-netcore-ble', 'freebird-netcore-zigbee' ]`.
+  -
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getNetcores', status: <Status Code>, data: <Object> }`
+* data: `{ netcores: <ncInfo[]> }`
+  - `netcores` is an array of the netcore information objects ([ncInfo]()).
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getNetcores',
+    args: {
+        ncName: [ 'freebird-netcore-zigbee' ]
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getNetcores',
+    status: 205,
+    data: {
+        netcores: [
+            {
+                name: 'freebird-netcore-zigbee',
+                enabled: true,
+                protocol: { phy: 'ieee802.15.4', dll: '', nwk: 'zigbee', tl: '', sl: '', pl: '', apl: 'zcl' },
+                startTime: 1458008208,
+                defaultJoinTime: 180,
+                traffic: {
+                    in: { hits: 6, bytes: 24 },
+                    out: { hits: 3, bytes: 30 }
+                },
+                numDevs: 32,
+                numGads: 46
+            }
+        ]
+    }
+}
+```
+
+<a name="CMD_net_getBlacklist"></a>  
+<br/>
+*************************************************
+### net:getBlacklist  
+
+Get blacklist of the banned devices. . i.e., given `{ ncName: 'ble-core' }`
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getBlacklist', args: <Object> }`
+* args: `{ ncName: <String> }`  
+  - `ncName` is the netcore name of which you like to get the blacklist from.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getBlacklist', status: <Status Code>, data: <Object> }`
+* data: `{ list: <String[]> }`
+  - `list` is an array of banned device permanent address.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getBlacklist',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'getBlacklist',
+    status: 205,
+    data: {
+        list: [ '0x00124b0001ce4b89', '0x00124b0001277a4d' ]
+    }
+}
+```
+
+<a name="CMD_net_maintain"></a>  
+<br/>
+*************************************************
+### net:permitJoin  
+
+Allow or disallow devices to join the network.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'permitJoin', args: <Object> }`
+* args: `{ [ncName: <String>,] duration: <Number> }`  
+  - `ncName` is the name of which netcore you like to allow for device joining. All netcores will allow for device joining if `ncName` is not given.
+  - `duration` is the time in seconds which should be a number. Set duration to 0 will immediately close the admission.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'permitJoin', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'permitJoin',
+    args: {
+        ncName: 'freebird-netcore-zigbee',
+        duration: 60
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'permitJoin',
+    status: 200,
+    data: {}
+}
+```
+
+<a name="CMD_net_maintain"></a>  
+<br/>
+*************************************************
+### net:maintain  
+
+Maintain the network. When a netcore starts to maintain its own network, all devices managed by it will be refreshed.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'maintain', args: <Object> }`
+* args: `{ [ncName: <String>] }`  
+  - `ncName` is the name of which netcore you like to maintain. All netcores will enter maintaining mode if `ncName` is not given.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'maintain', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'maintain',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'maintain',
+    status: 200,
+    data: {}
+}
+```
+
+<a name="CMD_net_reset"></a>  
+<br/>
+*************************************************
+### net:reset  
+
+Reset the network. Reset a network will remove all devices managed by that netcore. Once reset, the banned devices in the netcore blacklist will also be removed.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'reset', args: <Object> }`
+* args: `{ [ncName: <String>,] mode: < Number> }`  
+  - `ncName` is the name of which netcore you like to reset. It will reset all netcores if `ncName` is not given.
+  - `mode` is given with 1 for a HARD reset while with 0 for a SOFT reset.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'reset', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'reset',
+    args: {
+        ncName: 'freebird-netcore-zigbee',
+        mode: 0
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'reset',
+    status: 200,
+    data: {}
+}
+```
+
+<a name="CMD_net_enable"></a>  
+<br/>
+*************************************************
+### net:enable  
+
+Enable the network.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'enable', args: <Object> }`
+* args: `{ [ncName: <String>] }`  
+  - `ncName` is the name of which netcore you like to enable. It will enable all netcores if `ncName` is not given. (All netcores are enabled by default.)
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'enable', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'enable',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'enable',
+    status: 200,
+    data: {}
+}
+```
+
+<a name="CMD_net_disable"></a>  
+<br/>
+*************************************************
+### net:disable  
+
+Disable the network. If netcore is disabled, no messages can be send out and received from remote devices. That is, messages will be ignored and you will not get any message from the netcore on freebird.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'disable', args: <Object> }`
+* args: `{ [ncName: <String>] }`  
+  - `ncName` is the name of which netcore you like to disable. It will disable all netcores if `ncName` is not given. 
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'disable', status: <Status Code>, data: <Object> }`
+* data: `{}`
+  - Response contains no data.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'disable',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'disable',
+    status: 200,
+    data: {}
+}
+```
+
+<a name="CMD_net_ban"></a>  
+<br/>
+*************************************************
+### net:ban  
+
+Ban a device from the network. Once a device has been banned, freebird will always reject its joining request. If a device is already in the network, freebird will first remove it from the network. 
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'ban', args: <Object> }`
+* args: `{ ncName: <String>, permAddr: <String>  }`  
+  - `ncName` is the netcore that manages the device.
+  - `permAddr` is the permanent address of the device to be banned. The permanent address depends on protocol, such as IEEE address for zigbee devices, BD address for BLE devices, and MAC address for IP-based devices.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'ban', status: <Status Code>, data: <Object> }`
+* data: `{ permAddr: <String> }`
+  - `permAddr` is the device permanent address.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'ban',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+        id: '0x00124b0001ce4b89'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'ban',
+    status: 200,
+    data: {
+        permAddr: '0x00124b0001ce4b89'
+    }
+}
+```
+
+<a name="CMD_net_unban"></a>  
+<br/>
+*************************************************
+### net:unban  
+
+Unban a device.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'unban', args: <Object> }`
+* args: `{ ncName: <String>, permAddr: <String>  }`  
+  - `ncName` is the netcore that manages the device.
+  - `permAddr` is the permanent address of the banned device.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'unban', status: <Status Code>, data: <Object> }`
+* data: `{ permAddr: <String> }`
+  - `permAddr` is the device permanent address.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'unban',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+        id: '0x00124b0001ce4b89'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'unban',
+    status: 200,
+    data: {
+        permAddr: '0x00124b0001ce4b89'
+    }
+}
+```
+
+<a name="CMD_net_remove"></a>  
+<br/>
+*************************************************
+### net:remove  
+
+Remove a device from the network.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'remove', args: <Object> }`
+* args: `{ ncName: <String>, permAddr: <String>  }`  
+  - `ncName` is the netcore that manages the device.
+  - `permAddr` is the permanent address of the device to be removed.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'remove', status: <Status Code>, data: <Object> }`
+* data: `{ permAddr: <String> }`
+  - `permAddr` is the device permanent address.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'remove',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+        id: '0x00124b0001ce4b89'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'remove',
+    status: 200,
+    data: {
+        permAddr: '0x00124b0001ce4b89'
+    }
+}
+```
+
+<a name="CMD_net_ping"></a>  
+<br/>
+*************************************************
+### net:ping  
+
+Ping a device in the network.
+
+**Request Message:**
+
+* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'ping', args: <Object> }`
+* args: `{ ncName: <String>, permAddr: <String>  }`  
+  - `ncName` is the netcore that manages the device.
+  - `permAddr` is the permanent address of the device you like to ping.
+
+**Response Message:**
+
+* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'ping', status: <Status Code>, data: <Object> }`
+* data: `{ time: <Number> }`
+  - `time` is the round-trip time in ms.
+
+**Example:**  
+
+```js
+// Request:
+{
+    __intf: 'REQ',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'ping',
+    args: {
+        ncName: 'freebird-netcore-zigbee'
+        id: '0x00124b0001ce4b89'
+    }
+}
+
+// Response:
+{
+    __intf: 'RSP',
+    subsys: 'net',
+    seq: 22,
+    id: 0,
+    cmd: 'ping',
+    status: 200,
+    data: {
+        time: 12
+    }
+}
+```
 
 <a name="CMD_dev_enable"></a>  
 <br/>
@@ -1027,53 +1809,7 @@ Get gadget meta-properties.
 
 -----------------------------------------------
 
-<a name="CMD_net_getAllDevIds"></a>  
-<br/>
-*************************************************
-### net:getAllDevIds  
 
-Get identifiers of all devices managed by the freebird server.
-
-**Request Message:**
-
-* msg: `{ __intf: 'REQ', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllDevIds', args: <Object> }`
-* args: `{ [ncName: <String>] }`  
-  - `ncName` is a string and is optional. If `ncName` is given, return identifiers of devices managed by that netcore; otherwise, return all.
-
-**Response Message:**
-
-* msg: `{ __intf: 'RSP', subsys: 'net', seq: <Number>, id: 0, cmd: 'getAllDevIds', status: <Status Code>, data: <Object> }`
-* data: `{ ids: <Number[]> }` or `{}`
-  - Array of device identifiers
-
-**Example:**  
-
-```js
-// Request:
-{
-    __intf: 'REQ',
-    subsys: 'net',
-    seq: 82,
-    id: 0,
-    cmd: 'getAllDevIds',
-    args: {
-        ncName: 'mqtt-core'
-    }
-}
-
-// Response:
-{
-    __intf: 'RSP',
-    subsys: 'net',
-    seq: 82,
-    id: 0,
-    cmd: 'getAllDevIds',
-    status: 205 ,
-    data: {
-        ids: [ 1, 2, 3, 8, 12 ]
-    }
-}
-```
 
 
 
